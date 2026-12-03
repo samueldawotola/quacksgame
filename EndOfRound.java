@@ -12,8 +12,6 @@ public class EndOfRound {
     }
 
     public void runEndOfRound(Round r) {
-        rollBonusDie(r);
-
         ArrayList<Player> players = board.getPlayers();
         int start = board.getStartPlayer();
         for (int i = 0; i < players.size(); i++) {
@@ -26,7 +24,8 @@ public class EndOfRound {
         }
     }
 
-    public void rollBonusDie(Round r) {
+    public ArrayList<Player> getDiceRollWinners(Round r) {
+        ArrayList<Player> winners = new ArrayList<>();
         int maxSpace = -1;
         for (Player p : board.getPlayers()) {
             if (!r.wasExploded(p)) {
@@ -34,16 +33,29 @@ public class EndOfRound {
                 if (sp > maxSpace) maxSpace = sp;
             }
         }
-        if (maxSpace < 0) return;
+        if (maxSpace < 0) return winners;
 
-        int rolls = (!r.getFortune().isImmediate() && r.getFortune().rollsTwice()) ? 2 : 1;
         for (Player p : board.getPlayers()) {
             if (!r.wasExploded(p) && p.getCauldron().getScoringSpace() == maxSpace) {
-                for (int k = 0; k < rolls; k++) {
-                    int face = (int) (Math.random() * 6);
-                    Card.applyBonusDieFace(p, face);
-                }
+                winners.add(p);
             }
+        }
+        return winners;
+    }
+
+    public int rollBonusDieForPlayer(Player p, Round r) {
+        int rolls = (!r.getFortune().isImmediate() && r.getFortune().rollsTwice()) ? 2 : 1;
+        int lastFace = 0;
+        for (int k = 0; k < rolls; k++) {
+            lastFace = (int) (Math.random() * 6);
+            Card.applyBonusDieFace(p, lastFace);
+        }
+        return lastFace;
+    }
+
+    public void rollBonusDie(Round r) {
+        for (Player p : getDiceRollWinners(r)) {
+            rollBonusDieForPlayer(p, r);
         }
     }
 
@@ -77,7 +89,6 @@ public class EndOfRound {
             return;
         }
 
-        // Non-exploded gets both; exploded gets only the chosen one
         Cauldron c = p.getCauldron();
         if (!c.isExploded()) {
             p.addVictoryPoints(ps.getVictoryPoints());
