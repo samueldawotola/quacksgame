@@ -2,7 +2,10 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
+import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
+import javax.imageio.ImageIO;
 
 public class Card implements Enlargeable {
     private String name;
@@ -12,6 +15,36 @@ public class Card implements Enlargeable {
     private int amount;
     private String[] options;
     private BufferedImage image;
+
+    // Cache of loaded Fortune Card PNGs mapped by normalized card name
+    private static final HashMap<String, BufferedImage> CARD_IMAGES = new HashMap<>();
+    private static boolean imagesLoaded = false;
+
+    private static final String[] CARD_FILES = {
+        "FC-AGoodStart.png",
+        "FC-ASecondChance.png",
+        "FC-AnOpportunistMoment.png",
+        "FC-Beginner'sBonus.png",
+        "FC-Charity.png",
+        "FC-ChooseWisely.png",
+        "FC-It'sShiningExtraBright.png",
+        "FC-JustInTime.png",
+        "FC-LessIsMore.png",
+        "FC-LivingInLuxury.png",
+        "FC-LuckyDevil.png",
+        "FC-MagicPotion.png",
+        "FC-PumpkinPatchParty.png",
+        "FC-RatInfestation.png",
+        "FC-RatsAreYourFriends.png",
+        "FC-RollTheDie.png",
+        "FC-Schadenfreude.png",
+        "FC-SeasonedPerfectly.png",
+        "FC-StrongIngredient.png",
+        "FC-ThePotIsFillingUp.png",
+        "FC-ThePotIsFull.png",
+        "FC-WellStirred.png",
+        "FC-WheelAndDeal.png"
+    };
 
     // Purple (Immediate) constants
     public static final int DROPLET = 1;
@@ -41,6 +74,43 @@ public class Card implements Enlargeable {
         this.effectType = effectType;
         this.amount = amount;
         this.options = options;
+        this.image = (image != null) ? image : lookupImage(name);
+    }
+
+    /**
+     * Preloads all 23 FC-*.png assets from /image/ and matches them by card title
+     * (ignoring spaces, punctuation, and case so "A Good Start" matches "FC-AGoodStart.png").
+     */
+    public static void preloadImages() {
+        if (imagesLoaded) return;
+        imagesLoaded = true;
+        for (String file : CARD_FILES) {
+            try {
+                URL url = Card.class.getResource("/image/" + file);
+                if (url != null) {
+                    BufferedImage img = ImageIO.read(url);
+                    String key = normalizeKey(file.substring(3, file.length() - 4)); // strip "FC-" and ".png"
+                    CARD_IMAGES.put(key, img);
+                } else {
+                    System.out.println("Missing Fortune Card image: /image/" + file);
+                }
+            } catch (Exception e) {
+                System.out.println("Error loading Fortune Card image: " + file);
+            }
+        }
+    }
+
+    public static BufferedImage lookupImage(String cardName) {
+        preloadImages();
+        if (cardName == null) return null;
+        return CARD_IMAGES.get(normalizeKey(cardName));
+    }
+
+    private static String normalizeKey(String s) {
+        return s.toLowerCase().replaceAll("[^a-z0-9]", "");
+    }
+
+    public void setImage(BufferedImage image) {
         this.image = image;
     }
 
@@ -150,6 +220,9 @@ public class Card implements Enlargeable {
 
     @Override
     public void draw(Graphics g, int x, int y) {
+        if (image == null) {
+            image = lookupImage(name);
+        }
         if (image != null) {
             g.drawImage(image, x, y, WIDTH, HEIGHT, null);
         } else {
