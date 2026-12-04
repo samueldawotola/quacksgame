@@ -178,16 +178,25 @@ public class Game extends JPanel implements MouseListener {
     * Safely reads an image from the project root folder, returning null instead of crashing if missing.
     */
    private BufferedImage loadImg(String name) {
-       try {
-           File f = new File(name);
-           if (f.exists()) return ImageIO.read(f);
-       } catch (IOException ignored) {}
-       return null;
-   }
+	    try {
+	        java.net.URL url = Game.class.getResource("/image/" + name);
+	        if (url != null) {
+	            return ImageIO.read(url);
+	        } else {
+	            System.out.println("Missing image: /image/" + name);
+	        }
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
+	    return null;
+	}
+
+
    /**
     * Loads all background screens, flask sprites, rulebook pages, and crops sub-images for the board and booklets.
     */
    private void loadAssets() {
+	   Card.preloadImages(); 
        menuImg = loadImg("Menu.png");
        potsDefaultImg = loadImg("DrawingPotsDefault.png");
        diceRollImg = loadImg("DiceRoll.png");
