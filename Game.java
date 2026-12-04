@@ -293,12 +293,9 @@ public class Game extends JPanel implements MouseListener {
        super.paintComponent(g);
        zones.clear();
       
-       //if(state == STATE_MENU)
-       	//drawMenu(g);
-      
        switch (state) {
            case STATE_MENU:         drawMenu(g); break;
-           case STATE_RULES:        drawRules(g); break;
+           //case STATE_RULES:        drawRules(g); break; <--- taken out/in drawMenu
            case STATE_DRAW:         drawPlayScreen(g); break;
            case STATE_DICE_ROLL:    drawDiceRollScreen(g); break;
            case STATE_END_OF_ROUND: drawEndOfRound(g); break;
@@ -330,35 +327,8 @@ public class Game extends JPanel implements MouseListener {
            g.drawImage(rules910, 0, 0, getWidth(), getHeight(), null);
        if(menuState.equals("rules11-12"))
            g.drawImage(rules1112, 0, 0, getWidth(), getHeight(), null);
-       /*if (menuImg != null) {
-           g.drawImage(menuImg, 0, 0, getWidth(), getHeight(), null);
-       } else {
-           g.setColor(new Color(165, 65, 42));
-           g.fillRect(0, 0, getWidth(), getHeight());
-           g.setColor(new Color(245, 225, 165));
-           g.setFont(new Font("Serif", Font.BOLD, 52));
-           g.drawString("The Quacks of Quedlinburg", 330, 180);
-           drawButton(g, PLAY_RECT, "START");
-           drawButton(g, RULES_RECT, "RULES");
-       }*/
    }
-   /**
-    * Draws the currently selected 2-page rulebook spread.
-    */
-   private void drawRules(Graphics g) {
-   /*    BufferedImage page = rulesImgs[rulePageIndex];
-       if (page != null) {
-           g.drawImage(page, 0, 0, getWidth(), getHeight(), null);
-       } else {
-           g.setColor(new Color(165, 65, 42));
-           g.fillRect(0, 0, getWidth(), getHeight());
-           g.setColor(Color.WHITE);
-           g.setFont(new Font("Serif", Font.BOLD, 28));
-           g.drawString("Rules Page " + (rulePageIndex + 1) + " of " + rulesImgs.length, 480, 340);
-           drawButton(g, RULES_HOME_RECT, "HOME");
-           drawButton(g, RULES_NEXT_RECT, "NEXT");
-       } */
-   }
+
    /**
     * Draws the main Potions/Brewing screen: background cauldrons, central scoring board,
     * 7 recipe booklets, player tokens/flasks, current Fortune Teller card, and any active choice popup.
