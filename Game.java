@@ -15,6 +15,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import javax.imageio.ImageIO;
+//import javax.smartcardio.Card; <-- why???
 import javax.swing.JPanel;
 /**
 * Main game panel and state controller for The Quacks of Quedlinburg.
@@ -33,7 +34,7 @@ public class Game extends JPanel implements MouseListener {
    public static final int STATE_DRAW = 1;          // Potions / Brewing Phase
    public static final int STATE_END_OF_ROUND = 2;  // Scoring, Shop, & Ruby actions
    public static final int STATE_GAME_OVER = 3;     // Final standings after Day 9
-   public static final int STATE_RULES = 4;         // Multi-page rulebook viewer
+   public static final int STATE_RULES = 4;         // Multi-page rulebook viewer <-- Not needed?
    public static final int STATE_DICE_ROLL = 5;     // Bonus die roll for non-exploded leaders
    // Stores (x, y) pixel coordinates for spaces 0..50 on the central scoring track
    private int[][] trackPoints;
@@ -292,8 +293,8 @@ public class Game extends JPanel implements MouseListener {
        super.paintComponent(g);
        zones.clear();
       
-       if(state == STATE_MENU)
-       	drawMenu(g);
+       //if(state == STATE_MENU)
+       	//drawMenu(g);
       
        switch (state) {
            case STATE_MENU:         drawMenu(g); break;
@@ -795,9 +796,9 @@ public class Game extends JPanel implements MouseListener {
            }
            else if(startBtn.contains(x, y))
            {
-               state = 1;
-	  startNewGame();
-               repaint();
+                startNewGame();
+                repaint();
+                return;
            }
        }
        /*// 1. Main Menu clicks
