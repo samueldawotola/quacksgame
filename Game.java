@@ -29,7 +29,6 @@ public class Game extends JPanel implements MouseListener {
     private EndOfRound endOfRound;
 
     // Screen state constants used to decide what to draw and how clicks behave
-    private String menuState;
     private int state;
     public static final int STATE_MENU = 0;
     public static final int STATE_DRAW = 1;          // Potions / Brewing Phase
@@ -48,9 +47,6 @@ public class Game extends JPanel implements MouseListener {
     private static final Rectangle RULES_NEXT_RECT = new Rectangle(1110, 625, 70, 70);
     private static final Rectangle NEXT_DAY_RECT = new Rectangle(1060, 650, 180, 45);
     private static final Rectangle PLAY_AGAIN_RECT = new Rectangle(540, 620, 200, 50);
-
-    BufferedImage menu, rules12, rules34, rules56, rules78, rules910, rules1112;
-    BufferedImage ssRED, ssBLUE, ssYELLOW, ssGREEN;
 
     // Hitboxes matching the printed "Stir!" labels on DrawingPotsDefault.png
     // Index order: 0 = Green (top-left), 1 = Blue (top-right), 2 = Yellow (bottom-left), 3 = Red (bottom-right)
@@ -165,29 +161,6 @@ public class Game extends JPanel implements MouseListener {
      * Sets up the 1280x720 window, attaches mouse input, loads PNGs, and maps scoring track coordinates.
      */
     public Game() {
-        menuState = "menu";
-        state = 0;
-        try {
-            menu = ImageIO.read(Game.class.getResource("/image/Menu.png"));
-            rules12 = ImageIO.read(Game.class.getResource("/image/Rules1-2.png"));
-            rules34 = ImageIO.read(Game.class.getResource("/image/Rules3-4.png"));
-            rules56 = ImageIO.read(Game.class.getResource("/image/Rules5-6.png"));
-            rules78 = ImageIO.read(Game.class.getResource("/image/Rules7-8.png"));
-            rules910 = ImageIO.read(Game.class.getResource("/image/Rules9-10.png"));
-            rules1112 = ImageIO.read(Game.class.getResource("/image/Rules11-12.png"));
-
-
-            ssRED = ImageIO.read(Game.class.getResource("/image/StirStopRED.png"));
-            ssBLUE = ImageIO.read(Game.class.getResource("/image/StirStopBLUE.png"));
-            ssYELLOW = ImageIO.read(Game.class.getResource("/image/StirStopYELLOW.png"));
-            ssGREEN = ImageIO.read(Game.class.getResource("/image/StirStopGREEN.png"));
-
-            //more to come lol help me bro
-        }
-        catch(Exception e) {
-            System.out.println("Exception Error -- Check Spelling");
-        }
-
         setPreferredSize(new Dimension(1280, 720));
         addMouseListener(this);
         zones = new HashMap<>();
@@ -326,10 +299,7 @@ public class Game extends JPanel implements MouseListener {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         zones.clear();
-        
-        if(state == STATE_MENU)
-        	drawMenu(g);
-        
+
         switch (state) {
             case STATE_MENU:         drawMenu(g); break;
             case STATE_RULES:        drawRules(g); break;
@@ -349,26 +319,7 @@ public class Game extends JPanel implements MouseListener {
      * Draws the title screen (Menu.png) or fallback buttons if the image is missing.
      */
     private void drawMenu(Graphics g) {
-        
-        if(state != 0) //js checking that on menu screen
-            return;
-        if(menuState.equals("menu"))
-            g.drawImage(menu, 0, 0, getWidth(), getHeight(), null);
-
-        if(menuState.equals("rules1-2"))
-            g.drawImage(rules12, 0, 0, getWidth(), getHeight(), null);
-        if(menuState.equals("rules3-4"))
-            g.drawImage(rules34, 0, 0, getWidth(), getHeight(), null);
-        if(menuState.equals("rules5-6"))
-            g.drawImage(rules56, 0, 0, getWidth(), getHeight(), null);
-        if(menuState.equals("rules7-8"))
-            g.drawImage(rules78, 0, 0, getWidth(), getHeight(), null);
-        if(menuState.equals("rules9-10"))
-            g.drawImage(rules910, 0, 0, getWidth(), getHeight(), null);
-        if(menuState.equals("rules11-12"))
-            g.drawImage(rules1112, 0, 0, getWidth(), getHeight(), null);
-
-        /*if (menuImg != null) {
+        if (menuImg != null) {
             g.drawImage(menuImg, 0, 0, getWidth(), getHeight(), null);
         } else {
             g.setColor(new Color(165, 65, 42));
@@ -378,14 +329,14 @@ public class Game extends JPanel implements MouseListener {
             g.drawString("The Quacks of Quedlinburg", 330, 180);
             drawButton(g, PLAY_RECT, "START");
             drawButton(g, RULES_RECT, "RULES");
-        }*/
+        }
     }
 
     /**
      * Draws the currently selected 2-page rulebook spread.
      */
     private void drawRules(Graphics g) {
-    /*    BufferedImage page = rulesImgs[rulePageIndex];
+        BufferedImage page = rulesImgs[rulePageIndex];
         if (page != null) {
             g.drawImage(page, 0, 0, getWidth(), getHeight(), null);
         } else {
@@ -396,7 +347,7 @@ public class Game extends JPanel implements MouseListener {
             g.drawString("Rules Page " + (rulePageIndex + 1) + " of " + rulesImgs.length, 480, 340);
             drawButton(g, RULES_HOME_RECT, "HOME");
             drawButton(g, RULES_NEXT_RECT, "NEXT");
-        } */
+        }
     }
 
     /**
@@ -805,18 +756,6 @@ public class Game extends JPanel implements MouseListener {
     private void shrink() {
         enlargedItem = null;
     }
-    
-    //Some awesome saucer scalers
-    private int scaleX(double x)
-    {
-        return (int)((x / 29.5) * getWidth());
-    }
-
-
-    private int scaleY(double y)
-    {
-        return (int)((y / 16.5) * getHeight());
-    }
 
     /**
      * Master click handler: dismisses enlarged items first, then routes clicks based on the active screen state.
@@ -826,11 +765,6 @@ public class Game extends JPanel implements MouseListener {
         int mx = e.getX();
         int my = e.getY();
 
-        int x = e.getX();
-        int y = e.getY();
-        int width = getWidth();
-        int height = getHeight();
-
         // Any click while an item is zoomed in closes the zoom without consuming a turn
         if (enlargedItem != null) {
             shrink();
@@ -838,65 +772,7 @@ public class Game extends JPanel implements MouseListener {
             return;
         }
 
-        //-----------------------MENU BUTTONS-----------------------
-        if(state == 0)
-        {
-            Rectangle rulesBtn = new Rectangle(scaleX(0.4), scaleY(0.7), scaleX(5.5), scaleY(1.6));
-            Rectangle homeBtn = new Rectangle(scaleX(.5), scaleY(.5), scaleX(2.2), scaleY(2));
-            Rectangle backBtn = new Rectangle(scaleX(1.0), scaleY(14.4), scaleX(1.4), scaleY(1.4));
-            Rectangle forwardBtn = new Rectangle(scaleX(27.5), scaleY(14.3), scaleX(1.4), scaleY(1.4));
-            Rectangle startBtn = new Rectangle(scaleX(7.0), scaleY(10.5), scaleX(4.0), scaleY(3.5));
-
-            if(rulesBtn.contains(x, y) && menuState.equals("menu"))
-            {
-                menuState = "rules1-2";
-                repaint();
-            }
-            else if(homeBtn.contains(x, y) && menuState != "menu")
-            {
-                menuState = "menu";
-                repaint();
-            }
-            else if(backBtn.contains(x, y) && menuState != "menu" && menuState != "rules1-2")
-            {
-                if(menuState.equals("rules3-4"))
-                    menuState = "rules1-2";
-                else if(menuState.equals("rules5-6"))
-                    menuState = "rules3-4";
-                else if(menuState.equals("rules7-8"))
-                    menuState = "rules5-6";
-                else if(menuState.equals("rules9-10"))
-                    menuState = "rules7-8";
-                else if(menuState.equals("rules11-12"))
-                    menuState = "rules9-10";
-
-
-                repaint();
-            }
-            else if(forwardBtn.contains(x, y) && menuState != "menu" && menuState != "rules11-12")
-            {
-                if(menuState.equals("rules1-2"))
-                    menuState = "rules3-4";
-                else if(menuState.equals("rules3-4"))
-                    menuState = "rules5-6";
-                else if(menuState.equals("rules5-6"))
-                    menuState = "rules7-8";
-                else if(menuState.equals("rules7-8"))
-                    menuState = "rules9-10";
-                else if(menuState.equals("rules9-10"))
-                    menuState = "rules11-12";
-
-
-                repaint();
-            }
-            else if(startBtn.contains(x, y))
-            {
-                state = 1;
-                repaint();
-            }
-        }
-
-        /*// 1. Main Menu clicks
+        // 1. Main Menu clicks
         if (state == STATE_MENU) {
             if (PLAY_RECT.contains(mx, my)) {
                 startNewGame();
@@ -917,7 +793,7 @@ public class Game extends JPanel implements MouseListener {
             }
             repaint();
             return;
-        }*/
+        }
 
         // 3. Brewing / Potions Phase clicks
         if (state == STATE_DRAW) {
