@@ -545,11 +545,11 @@ public class Game extends JPanel implements MouseListener {
                 int x = scalePotX(blueCoordinates[space][0]);
                 int y = scalePotY(blueCoordinates[space][1]);
                 t.draw(g, x-Token.SIZE/2, y-Token.SIZE/2);
+                registerZone(new Rectangle(x - Token.SIZE/2, y - Token.SIZE/2, t.getWidth(), t.getHeight()), t);
 
             }
            } else {
-            p.getCauldron().draw(g, board, ox, oy, 1.0);
-           }
+            p.getCauldron().draw(g, board, ox, oy, 1.0);  
            for (Token t : p.getCauldron().getPot()) {
                PotSpace ps = board.getSpace(t.getSpace());
                if (ps != null) {
@@ -557,6 +557,7 @@ public class Game extends JPanel implements MouseListener {
                }
            }
        }
+    }
    }
    /**
     * Draws the active Fortune Teller card and the current Day counter (1 to 9).
@@ -786,7 +787,7 @@ public class Game extends JPanel implements MouseListener {
    /**
     * Master click handler: dismisses enlarged items first, then routes clicks based on the active screen state.
     */
-   private boolean calibration = true; // on and off button for checking mouse click coordinations for placement
+   private boolean calibration = false; // on and off button for checking mouse click coordinations for placement
    private int spaceindex = 0; // index for each pot space
    @Override
    public void mouseClicked(MouseEvent e) {
