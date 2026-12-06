@@ -38,6 +38,62 @@ public class Game extends JPanel implements MouseListener {
    public static final int STATE_DICE_ROLL = 5;     // Bonus die roll for non-exploded leaders
    // Stores (x, y) pixel coordinates for spaces 0..50 on the central scoring track
    private int[][] trackPoints;
+   private int[][] blueCoordinates = {
+    {1339, 148}, // Space 0
+    {1380, 160}, // Space 1
+    {1412, 136}, // Space 2
+    {1390, 109}, // Space 3
+    {1350, 104}, // Space 4
+    {1306, 116}, // Space 5
+    {1281, 141}, // Space 6
+    {1290, 172}, // Space 7
+    {1321, 192}, // Space 8
+    {1366, 195}, // Space 9
+    {1411, 186}, // Space 10
+    {1446, 169}, // Space 11
+    {1464, 138}, // Space 12
+    {1457, 106}, // Space 13
+    {1430, 80},  // Space 14
+    {1388, 69},  // Space 15
+    {1347, 68},  // Space 16
+    {1304, 74},  // Space 17
+    {1267, 92},  // Space 18
+    {1242, 121}, // Space 19
+    {1233, 150}, // Space 20
+    {1240, 182}, // Space 21
+    {1263, 206}, // Space 22
+    {1304, 226}, // Space 23
+    {1346, 233}, // Space 24
+    {1397, 229}, // Space 25
+    {1440, 218}, // Space 26
+    {1476, 200}, // Space 27
+    {1500, 167}, // Space 28
+    {1514, 134}, // Space 29
+    {1506, 100}, // Space 30
+    {1489, 74},  // Space 31
+    {1456, 51},  // Space 32
+    {1414, 36},  // Space 33
+    {1376, 32},  // Space 34
+    {1326, 35},  // Space 35
+    {1288, 43},  // Space 36
+    {1253, 60},  // Space 37
+    {1212, 79},  // Space 38
+    {1195, 107}, // Space 39
+    {1182, 138}, // Space 40
+    {1181, 174}, // Space 41
+    {1196, 203}, // Space 42
+    {1219, 234}, // Space 43
+    {1255, 250}, // Space 44
+    {1297, 264}, // Space 45
+    {1344, 273}, // Space 46
+    {1392, 270}, // Space 47
+    {1438, 262}, // Space 48
+    {1479, 242}, // Space 49
+    {1517, 214}, // Space 50
+    {1540, 186}, // Space 51
+    {1550, 151}, // Space 52
+    {1543, 98}   // Space 53
+   };
    // Fixed UI click rectangles (stored as constants so drawing and click detection never drift)
    private static final Rectangle PLAY_RECT = new Rectangle(320, 440, 140, 120);
    private static final Rectangle RULES_RECT = new Rectangle(75, 105, 225, 80);
@@ -483,6 +539,14 @@ public class Game extends JPanel implements MouseListener {
            }
            // Draw droplet, rat stone, and placed ingredient chips, then register each chip as enlargeable
            p.getCauldron().draw(g, board, ox, oy, 1.0);
+           if (i == 1) {
+            g.setColor(Color.MAGENTA);
+            for (int j = 0; j < blueCoordinates.length; j++) {
+                int x = blueCoordinates[j][0];
+                int y = blueCoordinates[j][1];
+                g.fillOval(x-3, y-3, 6, 6);
+            }
+           }
            for (Token t : p.getCauldron().getPot()) {
                PotSpace ps = board.getSpace(t.getSpace());
                if (ps != null) {
@@ -713,7 +777,7 @@ public class Game extends JPanel implements MouseListener {
    /**
     * Master click handler: dismisses enlarged items first, then routes clicks based on the active screen state.
     */
-   private boolean calibration = true; // on and off button for checking mouse click coordinations for placement
+   private boolean calibration = false; // on and off button for checking mouse click coordinations for placement
    private int spaceindex = 0; // index for each pot space
    @Override
    public void mouseClicked(MouseEvent e) {
