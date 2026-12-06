@@ -717,7 +717,6 @@ public class Game extends JPanel implements MouseListener {
    private int spaceindex = 0; // index for each pot space
    @Override
    public void mouseClicked(MouseEvent e) {
-       System.out.println("mouse clicked!");
        int mx = e.getX();
        int my = e.getY();
        int x = e.getX();
