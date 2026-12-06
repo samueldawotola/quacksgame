@@ -538,14 +538,17 @@ public class Game extends JPanel implements MouseListener {
                registerZone(new Rectangle(sx, sy, ps.getWidth(), ps.getHeight()), ps);
            }
            // Draw droplet, rat stone, and placed ingredient chips, then register each chip as enlargeable
-           p.getCauldron().draw(g, board, ox, oy, 1.0);
-           if (i == 1) {
-            g.setColor(Color.MAGENTA);
-            for (int j = 0; j < blueCoordinates.length; j++) {
-                int x = scalePotX(blueCoordinates[j][0]);
-                int y = scalePotY(blueCoordinates[j][1]);
-                g.fillOval(x-3, y-3, 6, 6);
+           if (i == 1) { // Blue Cauldron
+            for (Token t : p.getCauldron().getPot()) {
+                int space = t.getSpace();
+
+                int x = scalePotX(blueCoordinates[space][0]);
+                int y = scalePotY(blueCoordinates[space][1]);
+                t.draw(g, x-Token.SIZE/2, y-Token.SIZE/2);
+
             }
+           } else {
+            p.getCauldron().draw(g, board, ox, oy, 1.0);
            }
            for (Token t : p.getCauldron().getPot()) {
                PotSpace ps = board.getSpace(t.getSpace());
