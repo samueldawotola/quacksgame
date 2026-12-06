@@ -542,8 +542,8 @@ public class Game extends JPanel implements MouseListener {
            if (i == 1) {
             g.setColor(Color.MAGENTA);
             for (int j = 0; j < blueCoordinates.length; j++) {
-                int x = blueCoordinates[j][0];
-                int y = blueCoordinates[j][1];
+                int x = scalePotX(blueCoordinates[j][0]);
+                int y = scalePotY(blueCoordinates[j][1]);
                 g.fillOval(x-3, y-3, 6, 6);
             }
            }
@@ -774,10 +774,16 @@ public class Game extends JPanel implements MouseListener {
    {
        return (int)((y / 16.5) * getHeight());
    }
+   private int scalePotX(int x) {
+    return (int) Math.round(x*(getWidth()/1588.0));
+   }
+   private int scalePotY(int y) {
+    return (int) Math.round(y*(getHeight()/925.0));
+   }
    /**
     * Master click handler: dismisses enlarged items first, then routes clicks based on the active screen state.
     */
-   private boolean calibration = false; // on and off button for checking mouse click coordinations for placement
+   private boolean calibration = true; // on and off button for checking mouse click coordinations for placement
    private int spaceindex = 0; // index for each pot space
    @Override
    public void mouseClicked(MouseEvent e) {
