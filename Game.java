@@ -788,6 +788,7 @@ public class Game extends JPanel implements MouseListener {
        int width = getWidth();
        int height = getHeight();
        if (calibration && state == STATE_DRAW) {
+              System.out.println("Width: " + getWidth() + ", Height: " + getHeight());
               System.out.println(
                 "{" + x + ", " + y + "}," + " Space: " + spaceindex
               );
