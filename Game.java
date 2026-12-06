@@ -713,6 +713,8 @@ public class Game extends JPanel implements MouseListener {
    /**
     * Master click handler: dismisses enlarged items first, then routes clicks based on the active screen state.
     */
+   private boolean calibration = true; // on and off button for checking mouse click coordinations for placement
+   private int spaceindex = 0; // index for each pot space
    @Override
    public void mouseClicked(MouseEvent e) {
        int mx = e.getX();
@@ -721,6 +723,13 @@ public class Game extends JPanel implements MouseListener {
        int y = e.getY();
        int width = getWidth();
        int height = getHeight();
+       if (calibration && state == STATE_DRAW) {
+              System.out.println(
+                "{" + x + ", " + y + "}," + " Space: " + spaceindex
+              );
+              spaceindex++;
+              return;
+       } //once all token placements are fixed, you can set calibration to false or just delete what I added. This is temporary.
        // Any click while an item is zoomed in closes the zoom without consuming a turn
        if (enlargedItem != null) {
            shrink();
