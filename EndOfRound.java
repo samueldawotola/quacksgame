@@ -17,7 +17,7 @@ public class EndOfRound {
         for (int i = 0; i < players.size(); i++) {
             Player p = players.get((start + i) % players.size());
             chipActions(p);
-            rubyMethod(p);
+            rubyMethod(p, r.getFortune());
             if (!r.wasExploded(p)) {
                 scorePot(p, true);
             }
@@ -43,20 +43,15 @@ public class EndOfRound {
         return winners;
     }
 
-    public int rollBonusDieForPlayer(Player p, Round r) {
+    /** Rolls the bonus die (twice under "The Pot Is Full") and returns every face rolled. */
+    public int[] rollBonusDieForPlayer(Player p, Round r) {
         int rolls = (!r.getFortune().isImmediate() && r.getFortune().rollsTwice()) ? 2 : 1;
-        int lastFace = 0;
+        int[] faces = new int[rolls];
         for (int k = 0; k < rolls; k++) {
-            lastFace = (int) (Math.random() * 6);
-            Card.applyBonusDieFace(p, lastFace);
+            faces[k] = (int) (Math.random() * 6);
+            Card.applyBonusDieFace(p, faces[k]);
         }
-        return lastFace;
-    }
-
-    public void rollBonusDie(Round r) {
-        for (Player p : getDiceRollWinners(r)) {
-            rollBonusDieForPlayer(p, r);
-        }
+        return faces;
     }
 
     public void chipActions(Player p) {
@@ -69,11 +64,16 @@ public class EndOfRound {
         }
     }
 
-    public void rubyMethod(Player p) {
+    /** Everyone whose scoring space shows a ruby gets 1, exploded or not (plus blue-card bonuses). */
+    public void rubyMethod(Player p, Card fortune) {
         int spIdx = p.getCauldron().getScoringSpace();
         PotSpace ps = board.getSpace(spIdx);
         if (ps != null && ps.hasRuby()) {
             p.addRubies(1);
+            if (!fortune.isImmediate()) {
+                p.addRubies(fortune.getRubySpaceExtraRubies());      // It's Shining Extra Bright
+                p.addVictoryPoints(fortune.getRubySpaceExtraPoints()); // Lucky Devil (even if exploded)
+            }
         }
     }
 
@@ -99,23 +99,17 @@ public class EndOfRound {
         }
     }
 
-    public void tokenMethod(Player p, String colorA, int valueA, String colorB, int valueB) {
-        if (colorA != null && board.inStock(colorA, valueA)) {
-            int priceA = board.getPrice(colorA, valueA);
-            if (p.spendCoins(priceA)) {
-                Token boughtA = board.buyTokenFromStock(colorA, valueA);
-                pendingShopPlayers.add(p);
-                pendingBoughtTokens.add(boughtA);
-            }
-        }
-        if (colorB != null && !colorB.equals(colorA) && board.inStock(colorB, valueB)) {
-            int priceB = board.getPrice(colorB, valueB);
-            if (p.spendCoins(priceB)) {
-                Token boughtB = board.buyTokenFromStock(colorB, valueB);
-                pendingShopPlayers.add(p);
-                pendingBoughtTokens.add(boughtB);
-            }
-        }
+    /**
+     * Buys one chip for a player if its book is out, it's in stock, and they can afford it.
+     * The chip goes into the bag once everyone has finished shopping.
+     */
+    public boolean buy(Player p, String color, int value) {
+        if (!board.inStock(color, value)) return false;
+        if (!p.spendCoins(board.getPrice(color, value))) return false;
+        Token bought = board.buyTokenFromStock(color, value);
+        pendingShopPlayers.add(p);
+        pendingBoughtTokens.add(bought);
+        return true;
     }
 
     public void deliverPurchasedTokens() {
@@ -136,12 +130,8 @@ public class EndOfRound {
         }
         c.setRatSteps(0);
         c.emptyInto(p.getBag());
+        // After the last day, every 5 coins and every 2 rubies become 1 victory point
+        if (board.isLastDay()) p.buyFinalPoints();
         p.loseUnspentCoins();
-    }
-
-    public void finalScoring() {
-        for (Player p : board.getPlayers()) {
-            p.buyFinalPoints();
-        }
     }
 }

@@ -31,6 +31,24 @@ public class Bag {
         if (list != null) tokens.addAll(list);
     }
 
+    public boolean containsWhite(int value) {
+        for (Token t : tokens) if (t.isWhite() && t.getValue() == value) return true;
+        return false;
+    }
+
+    public boolean removeWhite(int value) {
+        for (int i = 0; i < tokens.size(); i++) {
+            if (tokens.get(i).isWhite() && tokens.get(i).getValue() == value) {
+                tokens.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Read-only copy of the bag's contents, for showing them on screen. */
+    public ArrayList<Token> getTokens() { return new ArrayList<>(tokens); }
+
     public int size() { return tokens.size(); }
     public boolean isEmpty() { return tokens.isEmpty(); }
 

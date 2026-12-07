@@ -1,5 +1,6 @@
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -9,15 +10,22 @@ public class Cauldron {
     private int dropletStart;
     private int ratSteps;
     private boolean flaskFull;
-    private int cardLimitBonus;
+    private int cardThreshold; // white threshold set by this round's Fortune card (7 normally)
     public static final int LAST_SPACE = 53;
+    private BufferedImage dropletImg;
+    private BufferedImage ratImg;
+
+    public void setPieceImages(BufferedImage droplet, BufferedImage rat) {
+        this.dropletImg = droplet;
+        this.ratImg = rat;
+    }
 
     public Cauldron() {
         pot = new ArrayList<>();
         dropletStart = 0;
         ratSteps = 0;
         flaskFull = true;
-        cardLimitBonus = 0;
+        cardThreshold = 7;
     }
 
     public void placeToken(Token t) {
@@ -49,7 +57,7 @@ public class Cauldron {
                 maxTokenBonus = bonus;
             }
         }
-        return 7 + cardLimitBonus + maxTokenBonus;
+        return Math.max(cardThreshold, 7 + maxTokenBonus);
     }
 
     public int getWhiteTotal() {
@@ -88,7 +96,8 @@ public class Cauldron {
     }
 
     public void setRatSteps(int n) { this.ratSteps = n; }
-    public void setCardLimitBonus(int n) { this.cardLimitBonus = n; }
+    public void setCardThreshold(int n) { this.cardThreshold = n; }
+    public int getRatSteps() { return ratSteps; }
     public void fillFlask() { this.flaskFull = true; }
     public boolean isFlaskFull() { return flaskFull; }
 
@@ -129,6 +138,9 @@ public class Cauldron {
         }
     }
 
+    /** Takes a specific chip back out of the pot (Well Stirred). */
+    public void removeToken(Token t) { pot.remove(t); }
+
     public Token getLastToken() {
         return pot.isEmpty() ? null : pot.get(pot.size() - 1);
     }
@@ -136,40 +148,37 @@ public class Cauldron {
     public ArrayList<Token> getPot() { return pot; }
     public int getDropletStart() { return dropletStart; }
 
-    public void draw(Graphics g, Board b, int offsetX, int offsetY, double scale) {
-        // Draw droplet
-        PotSpace dropSpace = b.getSpace(dropletStart);
-        if (dropSpace != null) {
-            int dx = offsetX + (int) (dropSpace.getX() * scale);
-            int dy = offsetY + (int) (dropSpace.getY() * scale);
+    /**
+     * Draws the droplet, rat stone, and placed chips. coords holds the center of every pot space
+     * (0..53) for this player's cauldron, in screen layout coordinates.
+     */
+    public void draw(Graphics g, int[][] coords) {
+        int last = coords.length - 1;
+        int[] d = coords[Math.min(dropletStart, last)];
+        if (dropletImg != null) {
+            g.drawImage(dropletImg, d[0] - 14, d[1] - 14, 28, 28, null);
+        } else {
             g.setColor(new Color(70, 175, 240));
-            g.fillOval(dx + 4, dy + 4, 22, 22);
+            g.fillOval(d[0] - 11, d[1] - 11, 22, 22);
             g.setColor(Color.WHITE);
-            g.drawOval(dx + 4, dy + 4, 22, 22);
+            g.drawOval(d[0] - 11, d[1] - 11, 22, 22);
         }
 
-        // Draw rat stone if active
         if (ratSteps > 0) {
-            int rIdx = Math.min(LAST_SPACE, dropletStart + ratSteps);
-            PotSpace ratSpace = b.getSpace(rIdx);
-            if (ratSpace != null) {
-                int rx = offsetX + (int) (ratSpace.getX() * scale);
-                int ry = offsetY + (int) (ratSpace.getY() * scale);
+            int[] r = coords[Math.min(last, dropletStart + ratSteps)];
+            if (ratImg != null) {
+                g.drawImage(ratImg, r[0] - 14, r[1] - 14, 28, 28, null);
+            } else {
                 g.setColor(new Color(140, 115, 95));
-                g.fillRoundRect(rx + 4, ry + 6, 22, 18, 8, 8);
+                g.fillRoundRect(r[0] - 11, r[1] - 9, 22, 18, 8, 8);
                 g.setColor(Color.BLACK);
-                g.drawRoundRect(rx + 4, ry + 6, 22, 18, 8, 8);
+                g.drawRoundRect(r[0] - 11, r[1] - 9, 22, 18, 8, 8);
             }
         }
 
-        // Draw placed tokens
         for (Token t : pot) {
-            PotSpace ps = b.getSpace(t.getSpace());
-            if (ps != null) {
-                int tx = offsetX + (int) (ps.getX() * scale);
-                int ty = offsetY + (int) (ps.getY() * scale);
-                t.draw(g, tx, ty);
-            }
+            int[] c = coords[Math.min(t.getSpace(), last)];
+            t.draw(g, c[0] - Token.SIZE / 2, c[1] - Token.SIZE / 2);
         }
     }
 }

@@ -2,6 +2,10 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
+import java.awt.image.BufferedImage;
+import java.net.URL;
+import java.util.HashMap;
+import javax.imageio.ImageIO;
 
 public class Token implements Enlargeable {
     private String name;
@@ -29,7 +33,7 @@ public class Token implements Enlargeable {
     public void onPlaced(Player p, Board b) {}
     public void endAction(Player p, Board b) {}
 
-    protected Color getAwtColor() {
+    public Color getAwtColor() {
         switch (color.toLowerCase()) {
             case "white":  return new Color(245, 245, 240);
             case "orange": return new Color(235, 130, 30);
@@ -43,8 +47,28 @@ public class Token implements Enlargeable {
         }
     }
 
+    // Chip artwork (image/Blue2.png etc.), loaded once; white chips have no art and are drawn by hand
+    private static final HashMap<String, BufferedImage> CHIP_IMAGES = new HashMap<>();
+
+    private static BufferedImage chipImage(String key) {
+        if (!CHIP_IMAGES.containsKey(key)) {
+            BufferedImage img = null;
+            try {
+                URL url = Token.class.getResource("/image/" + key + ".png");
+                if (url != null) img = ImageIO.read(url);
+            } catch (Exception ignored) {}
+            CHIP_IMAGES.put(key, img);
+        }
+        return CHIP_IMAGES.get(key);
+    }
+
     @Override
     public void draw(Graphics g, int x, int y) {
+        BufferedImage art = chipImage(color + value);
+        if (art != null) {
+            g.drawImage(art, x, y, SIZE, SIZE, null);
+            return;
+        }
         g.setColor(getAwtColor());
         g.fillOval(x, y, SIZE, SIZE);
 

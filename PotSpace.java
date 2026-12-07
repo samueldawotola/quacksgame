@@ -8,8 +8,8 @@ public class PotSpace implements Enlargeable {
     private boolean hasRuby;
     private int x;
     private int y;
-    public static final int WIDTH = 32;
-    public static final int HEIGHT = 32;
+    public static final int WIDTH = 30;
+    public static final int HEIGHT = 30;
 
     public PotSpace(int coins, int victoryPoints, boolean hasRuby, int x, int y) {
         this.coins = coins;

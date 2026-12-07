@@ -1,11 +1,7 @@
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
-import javax.imageio.ImageIO;
 
 public class Board {
     private int day;
@@ -54,20 +50,33 @@ public class Board {
             5, 9, 13, 16, 20, 24, 28, 30, 34, 36, 40, 42, 46, 50, 52
         ));
 
-        double cx = 165.0;
-        double cy = 140.0;
+        // Space positions follow the spiral printed on the pot art, measured relative to the pot's centre:
+        // space 0 in the middle, winding outward 4 times, the spaces spread evenly along the curve.
+        double rMax = 160.0, turns = 4.0, ySquash = 0.6;
+        int samples = 20000;
+        double thetaMax = turns * 2 * Math.PI;
+        double[] px = new double[samples + 1], py = new double[samples + 1], len = new double[samples + 1];
+        for (int k = 0; k <= samples; k++) {
+            double th = thetaMax * k / samples;
+            double r = rMax * th / thetaMax;
+            px[k] = r * Math.cos(th);
+            py[k] = r * Math.sin(th) * ySquash;
+            if (k > 0) len[k] = len[k - 1] + Math.hypot(px[k] - px[k - 1], py[k] - py[k - 1]);
+        }
+        int j = 0;
         for (int i = 0; i <= Cauldron.LAST_SPACE; i++) {
-            double progress = i / (double) Cauldron.LAST_SPACE;
-            double angle = progress * 4.2 * Math.PI;
-            double radius = 18.0 + progress * 115.0;
-            int sx = (int) (cx + Math.cos(angle) * radius) - 16;
-            int sy = (int) (cy + Math.sin(angle) * radius * 0.82) - 16;
+            double target = len[samples] * i / Cauldron.LAST_SPACE;
+            while (len[j] < target) j++;
+            int sx = (int) Math.round(px[j]) - PotSpace.WIDTH / 2;
+            int sy = (int) Math.round(py[j]) - PotSpace.HEIGHT / 2;
             potSpaces.add(new PotSpace(coinsTable[i], vpTable[i], rubySpaces.contains(i), sx, sy));
         }
     }
 
     private void buildRatTails() {
-        int[] tails = {1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 43, 46, 49};
+        // Rat tails printed on the scoring track, stored as the space just past each tail
+        // (tails sit between 1|2, 4|5, 7|8, 10|11, then between every other space from 12|13 to 48|49)
+        int[] tails = {2, 5, 8, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49};
         for (int t : tails) ratTailSpaces.add(t);
     }
 
@@ -91,39 +100,35 @@ public class Board {
         unlockedColors.addAll(Arrays.asList("Orange", "Blue", "Red", "Green", "Black"));
     }
 
-    private BufferedImage loadCardImg(String filename) {
-        try {
-            File f = new File(filename);
-            if (f.exists()) return ImageIO.read(f);
-        } catch (IOException ignored) {}
-        return null;
-    }
-
+    /**
+     * The 24 Fortune Teller cards, worded and behaving as printed on the card art (image/FC-*.png).
+     * Purple cards (immediate = true) happen at the start of the round; blue cards last the whole round.
+     */
     private void buildFortuneDeck() {
-        fortuneDeck.add(new Card("A Good Start", "Use your rat stone normally OR pass up 1-3 rat tails for rubies.", true, Card.CHOICE, 1, new String[]{"Use Rats Normally", "Trade Tails for Rubies"}, loadCardImg("FC-AGoodStart.png")));
-        fortuneDeck.add(new Card("A Second Chance", "Every player moves their droplet 1 space forward.", true, Card.DROPLET, 1, null, loadCardImg("FC-ASecondChance.png")));
-        fortuneDeck.add(new Card("An Opportunist Moment", "Players with the fewest rubies receive 1 ruby.", true, Card.RUBY_FEWEST, 1, null, loadCardImg("FC-AnOpportunistMoment.png")));
-        fortuneDeck.add(new Card("Beginner's Bonus", "Players with the fewest victory points receive a 1-chip.", true, Card.TOKEN_FEWEST_POINTS, 1, null, loadCardImg("FC-Beginner'sBonus.png")));
-        fortuneDeck.add(new Card("Charity", "Players with the fewest rubies receive 2 rubies.", true, Card.RUBY_FEWEST, 2, null, loadCardImg("FC-Charity.png")));
-        fortuneDeck.add(new Card("Choose Wisely", "Choose: move your droplet 2 spaces OR take 1 ruby.", true, Card.CHOICE, 2, new String[]{"Move Droplet +2", "Take 1 Ruby"}, loadCardImg("FC-ChooseWisely.png")));
-        fortuneDeck.add(new Card("It's Shining Extra Bright", "Reaching a ruby space gives 1 extra ruby.", false, Card.RUBY_SPACE_RUBY, 1, null, loadCardImg("FC-It'sShiningExtraBright.png")));
-        fortuneDeck.add(new Card("Just In Time", "All flasks refill for free at the end of the day.", false, Card.FLASK_REFILL, 1, null, loadCardImg("FC-JustInTime.png")));
-        fortuneDeck.add(new Card("Less Is More", "Draw 4 chips; lowest total gets 1 ruby.", true, Card.DRAW_CHIPS, 4, null, loadCardImg("FC-LessIsMore.png")));
-        fortuneDeck.add(new Card("Living In Luxury", "Reaching a ruby space awards 2 extra victory points.", false, Card.RUBY_SPACE_POINTS, 2, null, loadCardImg("FC-LivingInLuxury.png")));
-        fortuneDeck.add(new Card("Lucky Devil", "Players rolling the bonus die roll twice.", false, Card.ROLL_TWICE, 2, null, loadCardImg("FC-LuckyDevil.png")));
-        fortuneDeck.add(new Card("Magic Potion", "All flasks refill at the end of the day.", false, Card.FLASK_REFILL, 1, null, loadCardImg("FC-MagicPotion.png")));
-        fortuneDeck.add(new Card("Pumpkin Patch Party", "Every orange chip moves 1 extra space.", false, Card.ORANGE_BONUS, 1, null, loadCardImg("FC-PumpkinPatchParty.png")));
-        fortuneDeck.add(new Card("Rat Infestation", "Double every player's rat tails today.", true, Card.DOUBLE_RATS, 2, null, loadCardImg("FC-RatInfestation.png")));
-        fortuneDeck.add(new Card("Rats Are Your Friends", "Double every player's rat tails today.", true, Card.DOUBLE_RATS, 2, null, loadCardImg("FC-RatsAreYourFriends.png")));
-        fortuneDeck.add(new Card("Roll The Die", "Every player rolls the bonus die right now.", true, Card.ROLL_ALL, 1, null, loadCardImg("FC-RollTheDie.png")));
-        fortuneDeck.add(new Card("Schadenfreude", "Move droplet 1 space forward.", true, Card.DROPLET, 1, null, loadCardImg("FC-Schadenfreude.png")));
-        fortuneDeck.add(new Card("Seasoned Perfectly", "White total of exactly 7 moves droplet 1 space at end of day.", false, Card.EXACT_SEVEN, 1, null, loadCardImg("FC-SeasonedPerfectly.png")));
-        fortuneDeck.add(new Card("Strong Ingredient", "White chip explosion limit is raised by 2 today.", false, Card.RAISE_LIMIT, 2, null, loadCardImg("FC-StrongIngredient.png")));
-        fortuneDeck.add(new Card("The Pot Is Filling Up", "White chip explosion limit is raised by 1 today.", false, Card.RAISE_LIMIT, 1, null, loadCardImg("FC-ThePotIsFillingUp.png")));
-        fortuneDeck.add(new Card("The Pot Is Full", "White chip explosion limit is raised by 2 today.", false, Card.RAISE_LIMIT, 2, null, loadCardImg("FC-ThePotIsFull.png")));
-        fortuneDeck.add(new Card("Well Stirred", "Choose: refill flask OR take 1 ruby.", true, Card.CHOICE, 1, new String[]{"Refill Flask", "Take 1 Ruby"}, loadCardImg("FC-WellStirred.png")));
-        fortuneDeck.add(new Card("Wheel And Deal", "Choose: take 2 coins OR 1 ruby.", true, Card.CHOICE, 2, new String[]{"Take 2 Coins", "Take 1 Ruby"}, loadCardImg("FC-WheelAndDeal.png")));
-        fortuneDeck.add(new Card("You Only Get To Choose One", "Choose: move droplet 1 space OR draw a green 1-chip.", true, Card.CHOICE, 1, new String[]{"Move Droplet +1", "Gain Green 1-Chip"}, loadCardImg("FC-YouOnlyGetToChooseOne.png")));
+        fortuneDeck.add(new Card("A Good Start", "Choose: use your rat stone normally OR pass up 1-3 rat tails and take that many rubies instead.", true, Card.GOOD_START));
+        fortuneDeck.add(new Card("A Second Chance", "After you have placed the first 5 chips in your pot, choose to continue OR begin the round all over again. You get this choice only once.", false, Card.SECOND_CHANCE));
+        fortuneDeck.add(new Card("An Opportunist Moment", "Draw 4 chips from your bag. You may trade 1 of them for a chip of the same color with the next higher value. If you can't make a trade, take 1 green 1-chip. Put all the chips back into the bag.", true, Card.OPPORTUNIST));
+        fortuneDeck.add(new Card("Beginner's Bonus", "The player(s) with the fewest victory points receive(s) 1 green 1-chip.", true, Card.BEGINNERS_BONUS));
+        fortuneDeck.add(new Card("Charity", "The player(s) with the fewest rubies receive(s) 1 ruby.", true, Card.CHARITY));
+        fortuneDeck.add(new Card("Choose Wisely", "Choose: move your droplet 2 spaces forward OR take 1 purple chip.", true, Card.CHOOSE_WISELY));
+        fortuneDeck.add(new Card("It's Shining Extra Bright", "If you reach a scoring space with a ruby this round, you get an extra ruby.", false, Card.SHINING_BRIGHT));
+        fortuneDeck.add(new Card("Just In Time", "Choose: take 4 victory points OR remove 1 white 1-chip from your bag.", true, Card.JUST_IN_TIME));
+        fortuneDeck.add(new Card("Less Is More", "All players draw 5 chips. The player(s) with the lowest sum take(s) 1 blue 2-chip. All other players receive 1 ruby. Put all the chips back into the bag.", true, Card.LESS_IS_MORE));
+        fortuneDeck.add(new Card("Living In Luxury", "The threshold for white chips is raised in this round from 7 to 9.", false, Card.LIVING_IN_LUXURY));
+        fortuneDeck.add(new Card("Lucky Devil", "If you reach a scoring space with a ruby this round, you get an extra 2 victory points, even if your pot has exploded.", false, Card.LUCKY_DEVIL));
+        fortuneDeck.add(new Card("Magic Potion", "At the end of the round, all flasks get a free refill.", false, Card.MAGIC_POTION));
+        fortuneDeck.add(new Card("Pumpkin Patch Party", "In this round, every orange chip is moved 1 extra space forward.", false, Card.PUMPKIN_PARTY));
+        fortuneDeck.add(new Card("Rat Infestation", "Double the number of rat tails in this round.", true, Card.RAT_INFESTATION));
+        fortuneDeck.add(new Card("Rats Are Your Friends", "Choose: take any one 4-chip OR 1 victory point for each rat tail you get this turn.", true, Card.RATS_FRIENDS));
+        fortuneDeck.add(new Card("Roll The Die", "Everyone rolls the die once and gets the bonus shown.", true, Card.ROLL_THE_DIE));
+        fortuneDeck.add(new Card("Schadenfreude", "If your pot explodes this round, the player to your left gets any one 2-chip.", false, Card.SCHADENFREUDE));
+        fortuneDeck.add(new Card("Seasoned Perfectly", "If your white chips total exactly 7 at the end of the round, you get to move your droplet 1 space forward.", false, Card.SEASONED));
+        fortuneDeck.add(new Card("Strong Ingredient", "Beginning with the start player, if you stopped without an explosion, draw up to 5 chips from your bag. You may place 1 of them in your pot.", false, Card.STRONG_INGREDIENT));
+        fortuneDeck.add(new Card("The Pot Is Filling Up", "Move your droplet 1 space forward.", true, Card.POT_FILLING_UP));
+        fortuneDeck.add(new Card("The Pot Is Full", "Any player who gets to roll the die this round rolls twice.", false, Card.POT_IS_FULL));
+        fortuneDeck.add(new Card("Well Stirred", "In this round, you may put the first white chip you draw back into the bag.", false, Card.WELL_STIRRED));
+        fortuneDeck.add(new Card("Wheel And Deal", "You can trade 1 ruby for any one 1-chip (not purple or black).", true, Card.WHEEL_AND_DEAL));
+        fortuneDeck.add(new Card("You Only Get To Choose One", "Choose: take 1 black chip OR any one 2-chip OR 3 rubies.", true, Card.CHOOSE_ONE));
     }
 
     public Card drawFortune() {
@@ -213,6 +218,37 @@ public class Board {
             default:       return null;
         }
     }
+
+    /** True if a chip of this color/value is for sale (its book is out) and still in the supply. */
+    public boolean canTake(String color, int value) {
+        return inStock(color, value);
+    }
+
+    /** Gives a player a free chip from the supply (Fortune Teller rewards). Returns false if none is available. */
+    public boolean giveChip(Player p, String color, int value) {
+        if (!canTake(color, value)) return false;
+        Token t = buyTokenFromStock(color, value);
+        if (t == null) return false;
+        p.getBag().add(t);
+        return true;
+    }
+
+    /** Puts a traded-in chip back into the supply. */
+    public void returnToStock(Token t) {
+        String key = t.getColor() + t.getValue();
+        if (chipStock.containsKey(key)) chipStock.put(key, chipStock.get(key) + 1);
+    }
+
+    /** Players in turn order beginning with this round's start player. */
+    public ArrayList<Player> playersFromStart() {
+        ArrayList<Player> order = new ArrayList<>();
+        for (int i = 0; i < players.size(); i++) {
+            order.add(players.get((startPlayer + i) % players.size()));
+        }
+        return order;
+    }
+
+    public boolean isLastDay() { return day == MAX_DAYS; }
 
     public Player getLeftNeighbor(Player p) {
         int idx = players.indexOf(p);
