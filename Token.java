@@ -47,7 +47,7 @@ public class Token implements Enlargeable {
         }
     }
 
-    // Chip artwork (image/Blue2.png etc.), loaded once; white chips have no art and are drawn by hand
+    // Chip artwork (image/2Blue.png etc.), loaded once; white chips have no art and are drawn by hand
     private static final HashMap<String, BufferedImage> CHIP_IMAGES = new HashMap<>();
 
     private static BufferedImage chipImage(String key) {
@@ -64,7 +64,7 @@ public class Token implements Enlargeable {
 
     @Override
     public void draw(Graphics g, int x, int y) {
-        BufferedImage art = chipImage(color + value);
+        BufferedImage art = chipImage(value + color);
         if (art != null) {
             g.drawImage(art, x, y, SIZE, SIZE, null);
             return;

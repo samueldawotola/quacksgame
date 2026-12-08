@@ -157,6 +157,7 @@ public class Game extends JPanel implements MouseListener {
    private BufferedImage allCardsBigImg;
    private BufferedImage enlargingBackImg;
    private BufferedImage[] flaskImgs;
+   private BufferedImage flaskEmptyImg;
    private BufferedImage[] dropletImgs;
    private BufferedImage[] ratImgs;
    private BufferedImage[] rulesImgs;
@@ -315,6 +316,7 @@ public class Game extends JPanel implements MouseListener {
            loadImg("flaskYELLOW.png"),
            loadImg("flaskRED.png")
        };
+       flaskEmptyImg = loadImg("flaskEMPTY.png");
        dropletImgs = new BufferedImage[] {
            loadImg("dropletGREEN.png"), loadImg("dropletBLUE.png"), loadImg("dropletYELLOW.png"), loadImg("dropletRED.png")
        };
@@ -574,16 +576,12 @@ public class Game extends JPanel implements MouseListener {
                g.setFont(new Font("Serif", Font.BOLD, 24));
                g.drawString("Exploded!", exBox.x + 18, exBox.y + 54);
            }
-           // Draw the player's flask on its pedestal; passing negative height flips it upside down when empty
+           // Draw the player's flask on its pedestal: their colored flask when full, the empty flask once used
            Rectangle fRect = FLASK_RECTS[i];
-           BufferedImage fImg = flaskImgs[i];
            boolean full = p.getCauldron().isFlaskFull();
+           BufferedImage fImg = full ? flaskImgs[i] : flaskEmptyImg;
            if (fImg != null) {
-               if (full) {
-                   g.drawImage(fImg, fRect.x, fRect.y, fRect.width, fRect.height, null);
-               } else {
-                   g.drawImage(fImg, fRect.x, fRect.y + fRect.height, fRect.width, -fRect.height, null);
-               }
+               drawImageFit(g, fImg, fRect);
            } else {
                drawFlask(g, fRect, full, pColors[i]);
            }
@@ -654,6 +652,12 @@ public class Game extends JPanel implements MouseListener {
        p.curveTo(cx - w * 0.6, top + h * 0.45, cx - w * 0.1, top + h * 0.35, cx, top);
        p.closePath();
        return p;
+   }
+   /** Draws an image as large as fits inside r without stretching it, centered and resting on r's bottom edge. */
+   private void drawImageFit(Graphics g, BufferedImage img, Rectangle r) {
+       double k = Math.min(r.width / (double) img.getWidth(), r.height / (double) img.getHeight());
+       int w = (int) Math.round(img.getWidth() * k), h = (int) Math.round(img.getHeight() * k);
+       g.drawImage(img, r.x + (r.width - w) / 2, r.y + r.height - h, w, h, null);
    }
    /** Draws a potion flask: filled with the player's color when full, empty glass when used. */
    private void drawFlask(Graphics g, Rectangle r, boolean full, Color color) {
