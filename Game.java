@@ -94,6 +94,116 @@ public class Game extends JPanel implements MouseListener {
     {1550, 151}, // Space 52
     {1543, 98}   // Space 53
    };
+	private int[][] yellowCoordinates = {
+		{scaleX(4.4), scaleY(11.5)}, //0
+		{scaleX(5), scaleY(11.9)}, //1
+		{scaleX(5.6), scaleY(11.4)}, //2
+		{scaleX(5.3), scaleY(10.9)}, //3
+		{scaleX(4.5), scaleY(10.8)}, //4
+		{scaleX(3.7), scaleY(11)}, //5
+		{scaleX(3.3), scaleY(11.4)}, //6
+		{scaleX(3.4), scaleY(12)}, //7
+		{scaleX(4), scaleY(12.5)}, //8
+		{scaleX(4.7), scaleY(12.5)}, //9
+		{scaleX(5.5), scaleY(12.4)}, //10
+		{scaleX(6.2), scaleY(12)}, //11
+		{scaleX(6.5), scaleY(11.5)}, //12
+		{scaleX(6.4), scale(10.8)}, //13
+		{scaleX(5.9), scaleY(10.4)}, //14
+		{scaleX(5.2), scaleY(10.1)}, //15
+		{scaleX(4.4), scaleY(10.1)}, //16
+		{scaleX(3.7), scaleY(10.2)}, //17
+		{scaleX(3), scaleY(10.5)}, //18
+		{scaleX(2.5), scaleY(11)}, //19
+		{scaleX(2.3), scaleY(11.6)}, //20
+		{scaleX(2.4), scaleY(12.3)}, //21
+		{scaleX(3), scaleY(12.9)}, //22
+		{scaleX(3.5), scaleY(13.1)}, //23
+		{scaleX(4.5), scaleY(13.3)}, //24
+		{scaleX(5.2), scaleY(13.3)}, //25
+		{scaleX(6), scaleY(13)}, //26
+		{scaleX(6.7), scaleY(12.5)}, //27
+		{scaleX(7.1), scaleY(12)}, //28
+		{scaleX(7.3), scaleY(11.5)}, //29
+		{scaleX(7.3), scaleY(10.8)}, //30
+		{scaleX(7), scaleY(10.2)}, //31
+		{scaleX(6.4), scaleY(9.7)}, //32
+		{scaleX(5.7), scaleY(9.5)}, //33
+		{scaleX(5), scaleY(9.4)}, //34
+		{scaleX(4.2), scaleY(9.4)}, //35
+		{scaleX(3.5), scaleY(9.5)}, //36
+		{scaleX(2.8), scaleY(9.7)}, //37
+		{scaleX(3.2), scaleY(10)}, //38
+		{scaleX(1.7), scaleY(10.8)}, //39
+		{scaleX(1.5), scaleY(11.9)}, //40 CHECK THESSE BRO SUS
+		{scaleX(1.5), scaleY(12)}, //41
+		{scaleX(1.7), scaleY(12.6)}, //42
+		{scaleX(2.1), scaleY(13.2)}, //43
+		{scaleX(2.8), scaleY(13.6)}, //44
+		{scaleX(3.5), scaleY(13.9)}, //45
+		{scaleX(4.4), scaleY(14)}, //46
+		{scaleX(5.3), scaleY(14)}, //47
+		{scaleX(6), scaleY(13.8)}, //48
+		{scaleX(6.8), scaleY(13.5)}, //49
+		{scaleX(7.4), scaleY(12)}, //50
+		{scaleX(7.8), scaleY(12.4)}, //51
+		{scaleX(8}, scaleY(11.8)} //52
+	};
+	private int[][] greenCoordinates = {
+	    {scaleX(4), scaleY(2.2)}, //0
+	    {scaleX(4.5), scaleY(2.5)}, //1
+	    {scaleX(5.3), scaleY(2.2)}, //2
+	    {scaleX(4.5), scaleY(1.8)}, //3
+	    {scaleX(4), scaleY(1.7)}, //4
+	    {scaleX(3.3), scaleY(1.9)}, //5
+	    {scaleX(2.7), scaleY(2.8)}, //6
+	    {scaleX(3), scaleY(3.4)}, //7
+	    {scaleX(2.7), scaleY(3.8)}, //8
+	    {scaleX(4.5), scaleY(3.3)}, //9
+	    {scaleX(5.5), scaleY(3.1)}, //10
+	    {scaleX(6), scaleY(2.7)}, //11
+	    {scaleX(6.2), scaleY(2.3)}, //12
+	    {scaleX(6), scaleY(1.7)}, //13
+	    {scaleX(5.4), scaleY(1.3)}, //14
+	    {scaleX(4.7), scaleY(1)}, //15
+	    {scaleX(4.9), scaleY(1)}, //16
+	    {scaleX(3.1), scaleY(1.2)}, //17
+	    {scaleX(2.5), scaleY(1.5)}, //18
+	    {scaleX(2.1), scaleY(2)}, //19
+	    {scaleX(1.9), scaleY(2.5)}, //20
+	    {scaleX(2.3), scaleY(2.2)}, //21
+	    {scaleX(2.8), scaleY(2.6)}, //22
+	    {scaleX(3.5), scaleY(3.9)}, //23
+	    {scaleX(4.4), scaleY(4)}, //24
+	    {scaleX(5.3), scaleY(3.9)}, //25
+	    {scaleX(6), scaleY(3.6)}, //26
+	    {scaleX(6.7), scaleY(3.4)}, //27
+	    {scaleX(7), scaleY(2.3)}, //28
+	    {scaleX(7.2), scaleY(2.2)}, //29
+	    {scaleX(7), scaleY(1.5)}, //30
+	    {scaleX(6.5), scaleY(1)}, //31
+	    {scaleX(5.9), scaleY(0.6)}, //32
+	    {scaleX(5.1), scaleY(0.5)}, //33
+	    {scaleX(4.4), scaleY(0.5)}, //34
+	    {scaleX(3.5), scaleY(0.6)}, //35
+	    {scaleX(3.3), scaleY(0.6)}, //36
+	    {scaleX(2), scale(y)}, //37
+	    {scaleX(1.5), scaleY(1.2)}, //38
+	    {scaleX(1.2), scaleY(1.8)}, //39
+	    {scaleX(1), scaleY(2.3)}, //40
+	    {scaleX(1.1), scaleY(2.9)}, //41
+	    {scaleX(1.4), scaleY(3.5)}, //42
+	    {scaleX(2), scaleY(4)}, //43
+	    {scaleX(2.7), scaleY(4.3)}, //44
+	    {scaleX(3.5), scaleY(4.6)}, //45
+	    {scaleX(4.4), scaleY(4.8)}, //46
+	    {scaleX(5.3), scaleY(4.8)}, //47
+	    {scaleX(6.2), scaleY(4.5)}, //48
+	    {scaleX(6.9), scaleY(4.2)}, //49
+	    {scaleX(7.5), scaleY(3.7)}, //50
+	    {scaleX(7.7), scaleY(3.1)}, //51
+	    {scaleX(8.9), scaleY(2.5)} //52
+   };
    // Fixed UI click rectangles (stored as constants so drawing and click detection never drift)
    private static final Rectangle PLAY_RECT = new Rectangle(320, 440, 140, 120);
    private static final Rectangle RULES_RECT = new Rectangle(75, 105, 225, 80);
