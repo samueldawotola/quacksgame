@@ -328,6 +328,7 @@ public class Game extends JPanel implements MouseListener {
            ssBLUE = ImageIO.read(Game.class.getResource("/image/StirStopBLUE.png"));
            ssYELLOW = ImageIO.read(Game.class.getResource("/image/StirStopYELLOW.png"));
            ssGREEN = ImageIO.read(Game.class.getResource("/image/StirStopGREEN.png"));
+		   flaskEmpty = ImageIO.read(Game.class.getResource("/image/flaskEMPTY.png"));
            //more to come lol help me bro
        }
        catch(Exception e) {
@@ -630,7 +631,7 @@ public class Game extends JPanel implements MouseListener {
                if (full) {
                    g.drawImage(fImg, fRect.x, fRect.y, fRect.width, fRect.height, null);
                } else {
-                   g.drawImage(fImg, fRect.x, fRect.y + fRect.height, fRect.width, -fRect.height, null);
+                   g.drawImage(flaskEmpty, fRect.x, fRect.y + fRect.height, fRect.width, fRect.height, null);
                }
            } else {
                g.setColor(full ? pColors[i] : Color.DARK_GRAY);
