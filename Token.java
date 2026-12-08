@@ -1,13 +1,18 @@
+import java.awt.*;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
+import java.awt.image.BufferedImage;
+import java.io.*;
+import javax.imageio.ImageIO;
 
 public class Token implements Enlargeable {
     private String name;
     private String color;
     private int value;
     private int space;
+    private BufferedImage image;
     public static final int SIZE = 30;
 
     public Token(String name, String color, int value) {
@@ -15,6 +20,12 @@ public class Token implements Enlargeable {
         this.color = color;
         this.value = value;
         this.space = 0;
+
+        try {
+            image = ImageIO.read(Token.class.getResource("/image/" + color.toLowerCase() + value + ".png"));
+        } catch (IOException | NullPointerException e) {
+            e.printStackTrace();
+        }
     }
 
     public String getName() { return name; }
@@ -45,30 +56,33 @@ public class Token implements Enlargeable {
 
     @Override
     public void draw(Graphics g, int x, int y) {
-        g.setColor(getAwtColor());
-        g.fillOval(x, y, SIZE, SIZE);
+        if (image != null) {
+            g.drawImage(image, x, y, SIZE, SIZE, null);
+        } else {
+            // backup circle drawn if no work
+            g.setColor(getAwtColor());
+            g.fillOval(x, y, SIZE, SIZE);
 
-        g.setColor(Color.BLACK);
-        g.drawOval(x, y, SIZE, SIZE);
+            g.setColor(Color.BLACK);
+            g.drawOval(x, y, SIZE, SIZE);
 
-        g.setColor(color.equalsIgnoreCase("black") || color.equalsIgnoreCase("blue") || color.equalsIgnoreCase("purple")
-                ? Color.WHITE : Color.BLACK);
-        g.setFont(new Font("SansSerif", Font.BOLD, 14));
-        FontMetrics fm = g.getFontMetrics();
-        String label = String.valueOf(value);
-        int tx = x + (SIZE - fm.stringWidth(label)) / 2;
-        int ty = y + ((SIZE - fm.getHeight()) / 2) + fm.getAscent();
-        g.drawString(label, tx, ty);
+            g.setColor(color.equalsIgnoreCase("black") || color.equalsIgnoreCase("blue") || color.equalsIgnoreCase("purple")
+                    ? Color.WHITE : Color.BLACK);
+            g.setFont(new Font("SansSerif", Font.BOLD, 14));
+            FontMetrics fm = g.getFontMetrics();
+            String label = String.valueOf(value);
+            int tx = x + (SIZE - fm.stringWidth(label)) / 2;
+            int ty = y + ((SIZE - fm.getHeight()) / 2) + fm.getAscent();
+            g.drawString(label, tx, ty);
+        }
+        @Override
+        public int getWidth() { return SIZE; }
+
+        @Override
+        public int getHeight() { return SIZE; }
+
+        @Override
+        public String toString() {
+            return color + " " + value;
+        }
     }
-
-    @Override
-    public int getWidth() { return SIZE; }
-
-    @Override
-    public int getHeight() { return SIZE; }
-
-    @Override
-    public String toString() {
-        return color + " " + value;
-    }
-}
