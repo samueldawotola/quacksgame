@@ -37,62 +37,230 @@ public class Game extends JPanel implements MouseListener {
    public static final int STATE_RULES = 4;         // Multi-page rulebook viewer <-- Not needed?
    public static final int STATE_DICE_ROLL = 5;     // Bonus die roll for non-exploded leaders
    // Stores (x, y) pixel coordinates for spaces 0..50 on the central scoring track
-   private int[][] trackPoints;
-   private int[][] blueCoordinates = {
-    {1339, 148}, // Space 0
-    {1380, 160}, // Space 1
-    {1412, 136}, // Space 2
-    {1390, 109}, // Space 3
-    {1350, 104}, // Space 4
-    {1306, 116}, // Space 5
-    {1281, 141}, // Space 6
-    {1290, 172}, // Space 7
-    {1321, 192}, // Space 8
-    {1366, 195}, // Space 9
-    {1411, 186}, // Space 10
-    {1446, 169}, // Space 11
-    {1464, 138}, // Space 12
-    {1457, 106}, // Space 13
-    {1430, 80},  // Space 14
-    {1388, 69},  // Space 15
-    {1347, 68},  // Space 16
-    {1304, 74},  // Space 17
-    {1267, 92},  // Space 18
-    {1242, 121}, // Space 19
-    {1233, 150}, // Space 20
-    {1240, 182}, // Space 21
-    {1263, 206}, // Space 22
-    {1304, 226}, // Space 23
-    {1346, 233}, // Space 24
-    {1397, 229}, // Space 25
-    {1440, 218}, // Space 26
-    {1476, 200}, // Space 27
-    {1500, 167}, // Space 28
-    {1514, 134}, // Space 29
-    {1506, 100}, // Space 30
-    {1489, 74},  // Space 31
-    {1456, 51},  // Space 32
-    {1414, 36},  // Space 33
-    {1376, 32},  // Space 34
-    {1326, 35},  // Space 35
-    {1288, 43},  // Space 36
-    {1253, 60},  // Space 37
-    {1212, 79},  // Space 38
-    {1195, 107}, // Space 39
-    {1182, 138}, // Space 40
-    {1181, 174}, // Space 41
-    {1196, 203}, // Space 42
-    {1219, 234}, // Space 43
-    {1255, 250}, // Space 44
-    {1297, 264}, // Space 45
-    {1344, 273}, // Space 46
-    {1392, 270}, // Space 47
-    {1438, 262}, // Space 48
-    {1479, 242}, // Space 49
-    {1517, 214}, // Space 50
-    {1540, 186}, // Space 51
-    {1550, 151}, // Space 52
-    {1543, 98}   // Space 53
+    private int[][] trackPoints;
+    private int[][] blueCoordinates = {
+        {1073, 117}, //Space: 0
+        {1104, 127}, //Space: 1
+        {1129, 107}, //Space: 2
+        {1114, 87}, //Space: 3
+        {1080, 84}, //Space: 4
+        {1046, 91}, //Space: 5
+        {1022, 109}, //Space: 6
+        {1031, 136}, //Space: 7
+        {1058, 154}, //Space: 8
+        {1093, 157}, //Space: 9
+        {1127, 153}, //Space: 10
+        {1157, 135}, //Space: 11
+        {1171, 111}, //Space: 12
+        {1166, 87}, //Space: 13
+        {1143, 66}, //Space: 14
+        {1112, 57}, //Space: 15
+        {1076, 57}, //Space: 16
+        {1041, 63}, //Space: 17
+        {1012, 73}, //Space: 18
+        {990, 94}, //Space: 19
+        {983, 122}, //Space: 20
+        {992, 148}, //Space: 21
+        {1012, 167}, //Space: 22
+        {1041, 182}, //Space: 23
+        {1078, 187}, //Space: 24
+        {1116, 181}, //Space: 25
+        {1154, 173}, //Space: 26
+        {1182, 157}, //Space: 27
+        {1202, 135}, //Space: 28
+        {1211, 109}, //Space: 29
+        {1208, 83}, //Space: 30
+        {1193, 61}, //Space: 31
+        {1166, 43}, //Space: 32
+        {1134, 35}, //Space: 33
+        {1099, 31}, //Space: 34
+        {1064, 33}, //Space: 35
+        {1028, 38}, //Space: 36
+        {998, 49}, //Space: 37
+        {973, 64}, //Space: 38
+        {952, 89}, //Space: 39
+        {944, 111}, //Space: 40
+        {944, 137}, //Space: 41
+        {953, 163}, //Space: 42
+        {975, 184}, //Space: 43
+        {1000, 202}, //Space: 44
+        {1034, 212}, //Space: 45
+        {1074, 221}, //Space: 46
+        {1112, 216}, //Space: 47
+        {1151, 207}, //Space: 48
+        {1183, 192}, //Space: 49
+        {1212, 172}, //Space: 50
+        {1229, 149}, //Space: 51
+        {1243, 119}, //Space: 52
+        {1240, 84}, //Space: 53
+    };
+	private double[][] yellowCoordinates = {
+		{201, 525}, //Space: 0
+        {230, 535}, //Space: 1
+        {258, 518}, //Space: 2
+        {241, 494}, //Space: 3
+        {210, 489}, //Space: 4
+        {177, 496}, //Space: 5
+        {155, 518}, //Space: 6
+        {160, 547}, //Space: 7
+        {184, 564}, //Space: 8
+        {220, 568}, //Space: 9
+        {256, 561}, //Space: 10
+        {285, 545}, //Space: 11
+        {300, 521}, //Space: 12
+        {292, 492}, //Space: 13
+        {271, 470}, //Space: 14
+        {238, 459}, //Space: 15
+        {206, 461}, //Space: 16
+        {170, 468}, //Space: 17
+        {143, 481}, //Space: 18
+        {123, 499}, //Space: 19
+        {114, 526}, //Space: 20
+        {121, 557}, //Space: 21
+        {142, 578}, //Space: 22
+        {169, 593}, //Space: 23
+        {204, 600}, //Space: 24
+        {242, 598}, //Space: 25
+        {277, 589}, //Space: 26
+        {310, 572}, //Space: 27
+        {329, 545}, //Space: 28
+        {336, 516}, //Space: 29
+        {331, 488}, //Space: 30
+        {318, 465}, //Space: 31
+        {294, 448}, //Space: 32
+        {260, 435}, //Space: 33
+        {228, 431}, //Space: 34
+        {194, 432}, //Space: 35
+        {162, 439}, //Space: 36
+        {132, 453}, //Space: 37
+        {104, 469}, //Space: 38
+        {84, 494}, //Space: 39
+        {78, 519}, //Space: 40
+        {75, 548}, //Space: 41
+        {84, 575}, //Space: 42
+        {105, 598}, //Space: 43
+        {132, 615}, //Space: 44
+        {165, 628}, //Space: 45
+        {200, 635}, //Space: 46
+        {238, 631}, //Space: 47
+        {275, 626}, //Space: 48
+        {313, 606}, //Space: 49
+        {339, 587}, //Space: 50
+        {356, 561}, //Space: 51
+        {366, 532}, //Space: 52
+        {364, 489}, //Space: 53
+	};
+	private double[][] greenCoordinates = {
+        {188, 120}, //Space: 0
+        {221, 130}, //Space: 1
+        {244, 109}, //Space: 2
+        {224, 89}, //Space: 3
+        {190, 85}, //Space: 4
+        {156, 93}, //Space: 5
+        {136, 114}, //Space: 6
+        {147, 140}, //Space: 7
+        {177, 155}, //Space: 8
+        {212, 159}, //Space: 9
+        {251, 154}, //Space: 10
+        {278, 137}, //Space: 11
+        {290, 111}, //Space: 12
+        {276, 83}, //Space: 13
+        {251, 67}, //Space: 14
+        {217, 57}, //Space: 15
+        {184, 58}, //Space: 16
+        {152, 66}, //Space: 17
+        {120, 79}, //Space: 18
+        {100, 102}, //Space: 19
+        {97, 127}, //Space: 20
+        {110, 151}, //Space: 21
+        {134, 171}, //Space: 22
+        {164, 187}, //Space: 23
+        {202, 189}, //Space: 24
+        {242, 187}, //Space: 25
+        {278, 178}, //Space: 26
+        {306, 160}, //Space: 27
+        {322, 136}, //Space: 28
+        {329, 107}, //Space: 29
+        {319, 83}, //Space: 30
+        {299, 59}, //Space: 31
+        {273, 43}, //Space: 32
+        {235, 33}, //Space: 33
+        {202, 30}, //Space: 34
+        {168, 32}, //Space: 35
+        {136, 37}, //Space: 36
+        {103, 53}, //Space: 37
+        {76, 69}, //Space: 38
+        {61, 93}, //Space: 39
+        {54, 117}, //Space: 40
+        {60, 147}, //Space: 41
+        {73, 170}, //Space: 42
+        {96, 193}, //Space: 43
+        {130, 207}, //Space: 44
+        {165, 219}, //Space: 45
+        {202, 223}, //Space: 46
+        {242, 221}, //Space: 47
+        {282, 212}, //Space: 48
+        {316, 195}, //Space: 49
+        {338, 176}, //Space: 50
+        {354, 147}, //Space: 51
+        {361, 121}, //Space: 52
+        {354, 85}, //Space: 53
+   };
+   private double[][] redCoordinates = {
+        {1056, 521}, //Space: 0
+        {1090, 531}, //Space: 1
+        {1115, 511}, //Space: 2
+        {1092, 484}, //Space: 3
+        {1058, 481}, //Space: 4
+        {1024, 490}, //Space: 5
+        {1007, 513}, //Space: 6
+        {1017, 543}, //Space: 7
+        {1047, 561}, //Space: 8
+        {1083, 564}, //Space: 9
+        {1117, 554}, //Space: 10
+        {1148, 537}, //Space: 11
+        {1156, 508}, //Space: 12
+        {1145, 479}, //Space: 13
+        {1119, 462}, //Space: 14
+        {1084, 452}, //Space: 15
+        {1050, 453}, //Space: 16
+        {1018, 460}, //Space: 17
+        {988, 474}, //Space: 18
+        {972, 497}, //Space: 19
+        {967, 525}, //Space: 20
+        {976, 555}, //Space: 21
+        {1001, 578}, //Space: 22
+        {1032, 593}, //Space: 23
+        {1071, 596}, //Space: 24
+        {1111, 594}, //Space: 25
+        {1146, 579}, //Space: 26
+        {1171, 562}, //Space: 27
+        {1188, 536}, //Space: 28
+        {1194, 505}, //Space: 29
+        {1184, 478}, //Space: 30
+        {1166, 455}, //Space: 31
+        {1137, 435}, //Space: 32
+        {1102, 425}, //Space: 33
+        {1066, 423}, //Space: 34
+        {1031, 424}, //Space: 35
+        {1000, 433}, //Space: 36
+        {968, 446}, //Space: 37
+        {946, 463}, //Space: 38
+        {930, 487}, //Space: 39
+        {925, 517}, //Space: 40
+        {930, 548}, //Space: 41
+        {945, 573}, //Space: 42
+        {968, 599}, //Space: 43
+        {998, 615}, //Space: 44
+        {1033, 626}, //Space: 45
+        {1073, 633}, //Space: 46
+        {1113, 631}, //Space: 47
+        {1153, 619}, //Space: 48
+        {1184, 600}, //Space: 49
+        {1210, 577}, //Space: 50
+        {1222, 549}, //Space: 51
+        {1227, 522}, //Space: 52
+        {1218, 483}, //Space: 53
    };
    // Fixed UI click rectangles (stored as constants so drawing and click detection never drift)
    private static final Rectangle PLAY_RECT = new Rectangle(320, 440, 140, 120);
@@ -102,21 +270,25 @@ public class Game extends JPanel implements MouseListener {
    private static final Rectangle NEXT_DAY_RECT = new Rectangle(1060, 650, 180, 45);
    private static final Rectangle PLAY_AGAIN_RECT = new Rectangle(540, 620, 200, 50);
    BufferedImage menu, rules12, rules34, rules56, rules78, rules910, rules1112;
-   BufferedImage ssRED, ssBLUE, ssYELLOW, ssGREEN;
+   BufferedImage ssRED, ssBLUE, ssYELLOW, ssGREEN, flaskEmpty;
+   BufferedImage dropletRED, dropletBLUE, dropletYELLOW, dropletGREEN;
+   BufferedImage cardsBig, cardsSmall;
+   private boolean booksToggled = false;
+   private Rectangle booksAreaRect;
    // Hitboxes matching the printed "Stir!" labels on DrawingPotsDefault.png
    // Index order: 0 = Green (top-left), 1 = Blue (top-right), 2 = Yellow (bottom-left), 3 = Red (bottom-right)
    private static final Rectangle[] STIR_RECTS = {
-       new Rectangle(430, 10, 145, 50),
-       new Rectangle(720, 10, 145, 50),
-       new Rectangle(445, 610, 145, 48),
-       new Rectangle(675, 610, 145, 48)
+       new Rectangle(430, 8, 116, 43), //green
+       new Rectangle(762, 11, 116, 46), //blue
+       new Rectangle(451, 629, 113, 40), //yellow
+       new Rectangle(688, 626, 115, 41) //red
    };
    // Hitboxes matching the printed "Stop!" labels on DrawingPotsDefault.png
    private static final Rectangle[] STOP_RECTS = {
-       new Rectangle(430, 60, 145, 50),
-       new Rectangle(720, 60, 145, 50),
-       new Rectangle(445, 658, 145, 48),
-       new Rectangle(675, 658, 145, 48)
+       new Rectangle(430, 57, 116, 42), //green
+       new Rectangle(764, 63, 116, 41), //blue
+       new Rectangle(450, 680, 115, 39), //yellow
+       new Rectangle(687, 678, 115, 39) //red
    };
    // Areas covered by the "Exploded!" banner when a player exceeds their white token limit
    private static final Rectangle[] EXPLODED_RECTS = {
@@ -127,10 +299,17 @@ public class Game extends JPanel implements MouseListener {
    };
    // Pedestal locations at the bottom-right of each cauldron where clickable flask images sit
    private static final Rectangle[] FLASK_RECTS = {
-       new Rectangle(372, 238, 46, 68),
-       new Rectangle(1148, 238, 46, 68),
-       new Rectangle(380, 588, 46, 68),
-       new Rectangle(1152, 588, 46, 68)
+       new Rectangle(343, 218, 60, 80), //green
+       new Rectangle(1205, 212, 50, 80), //blue
+       new Rectangle(327, 635, 50, 80), //yellow
+       new Rectangle(1215, 632, 50, 80) //red
+   };
+   // pedestal locations at the bottom right of each cauldron where clickable empty flask images sit
+   private static final Rectangle[] FLASK_EMPTY_RECTS = {
+       new Rectangle(333, 195, 70, 110), //green
+       new Rectangle(1190, 193, 70, 110), //blue
+       new Rectangle(313, 615, 70, 110), //yellow
+       new Rectangle(1202, 613, 70, 110) //red
    };
    // Colored corner tap zones on DiceRoll.png for players tied for the highest scoring space
    private static final Rectangle[] DICE_CORNER_RECTS = {
@@ -214,10 +393,15 @@ public class Game extends JPanel implements MouseListener {
            rules78 = ImageIO.read(Game.class.getResource("/image/Rules7-8.png"));
            rules910 = ImageIO.read(Game.class.getResource("/image/Rules9-10.png"));
            rules1112 = ImageIO.read(Game.class.getResource("/image/Rules11-12.png"));
-           ssRED = ImageIO.read(Game.class.getResource("/image/StirStopRED.png"));
+           /*ssRED = ImageIO.read(Game.class.getResource("/image/StirStopRED.png"));
            ssBLUE = ImageIO.read(Game.class.getResource("/image/StirStopBLUE.png"));
            ssYELLOW = ImageIO.read(Game.class.getResource("/image/StirStopYELLOW.png"));
-           ssGREEN = ImageIO.read(Game.class.getResource("/image/StirStopGREEN.png"));
+           ssGREEN = ImageIO.read(Game.class.getResource("/image/StirStopGREEN.png"));*/
+		   flaskEmpty = ImageIO.read(Game.class.getResource("/image/flaskEMPTY.png"));
+           dropletRED = ImageIO.read(Game.class.getResource("/image/dropletRED.png"));
+           dropletBLUE = ImageIO.read(Game.class.getResource("/image/dropletBLUE.png"));
+           dropletYELLOW = ImageIO.read(Game.class.getResource("/image/dropletYELLOW.png"));
+           dropletGREEN = ImageIO.read(Game.class.getResource("/image/dropletGREEN.png"));
            //more to come lol help me bro
        }
        catch(Exception e) {
@@ -282,6 +466,8 @@ public class Game extends JPanel implements MouseListener {
            loadImg("Rules9-10.png"),
            loadImg("Rules11-12.png")
        };
+       cardsBig = loadImg("AllCardsBig.png");
+       cardsSmall = loadImg("AllSmallCards.png");
        buildIngredientBooks();
    }
    /**
@@ -419,7 +605,50 @@ public class Game extends JPanel implements MouseListener {
     * (plus the 50-point seal if unlocked) directly onto the track spaces.
     */
    private void drawBoard(Graphics g) {
-       if (boardCenterImg != null) {
+        // Scale the central board image proportionally to the current panel size
+        int bx = (int) Math.round((415 / 1280.0) * getWidth());
+        int by = (int) Math.round((305 / 720.0) * getHeight());
+        int bw = (int) Math.round((450 / 1280.0) * getWidth());
+        int bh = (int) Math.round((295 / 720.0) * getHeight());
+
+        if (boardCenterImg != null) {
+            g.drawImage(boardCenterImg, bx, by, bw, bh, null);
+        }
+
+        ArrayList<Player> players = board.getPlayers();
+        Color[] pColors = {
+            new Color(65, 175, 75),
+            new Color(55, 130, 225),
+            new Color(235, 195, 40),
+            new Color(215, 55, 55)
+        };
+
+        for (int i = 0; i < players.size(); i++) {
+            Player p = players.get(i);
+            int pos = p.getTrackPosition();
+
+            // Scale the base 1280x720 track coordinate to the live panel dimensions
+            int baseX = (int) Math.round((trackPoints[pos][0] / 1280.0) * getWidth());
+            int baseY = (int) Math.round((trackPoints[pos][1] / 720.0) * getHeight());
+
+            int mx = baseX + (i % 2) * 8 - 8;
+            int my = baseY + (i / 2) * 8 - 8;
+
+            g.setColor(pColors[i]);
+            g.fillOval(mx, my, 14, 14);
+            g.setColor(Color.BLACK);
+            g.drawOval(mx, my, 14, 14);
+
+            if (p.hasFiftySeal()) {
+                g.setColor(new Color(245, 200, 60));
+                g.fillOval(mx + 11, my - 4, 13, 13);
+                g.setColor(Color.BLACK);
+                g.setFont(new Font("SansSerif", Font.BOLD, 8));
+                g.drawString("50", mx + 12, my + 5);
+            }
+        }
+    
+    /*if (boardCenterImg != null) {
            g.drawImage(boardCenterImg, 415, 305, 450, 295, null);
        }
        ArrayList<Player> players = board.getPlayers();
@@ -447,13 +676,13 @@ public class Game extends JPanel implements MouseListener {
                g.setFont(new Font("SansSerif", Font.BOLD, 8));
                g.drawString("50", mx + 12, my + 5);
            }
-       }
+       }*/
    }
    /**
     * Draws the 7 ingredient recipe booklets in the top-center of the table and registers each as enlargeable.
     */
    private void drawBooklets(Graphics g) {
-       int[][] positions = {
+       /*int[][] positions = {
            {515, 130}, {595, 130},
            {475, 185}, {555, 185}, {635, 185},
            {515, 240}, {595, 240}
@@ -464,8 +693,24 @@ public class Game extends JPanel implements MouseListener {
            int by = positions[i][1];
            book.draw(g, bx, by);
            registerZone(new Rectangle(bx, by, book.getWidth(), book.getHeight()), book);
-       }
-   }
+       }*/
+        int rx = (int) Math.round((475 / 1281.0) * getWidth());
+        int ry = (int) Math.round((130 / 730.0) * getHeight());
+        int rw = (int) Math.round((230 / 1281.0) * getWidth());
+        int rh = (int) Math.round((160 / 730.0) * getHeight());
+        booksAreaRect = new Rectangle(rx, ry, rw, rh);
+
+        BufferedImage img = booksToggled && cardsBig != null
+                ? cardsBig
+                : cardsSmall;
+
+        if (img != null) {
+            if(img.equals(cardsSmall))
+                g.drawImage(img, booksAreaRect.x, booksAreaRect.y, booksAreaRect.width, booksAreaRect.height, null);
+            else
+                g.drawImage(img, 0, 0, booksAreaRect.width*4, booksAreaRect.height*4, null);
+        }
+    }
    /**
     * Draws all 4 player quadrants: status HUDs, "Exploded!" banners, upright/flipped flask sprites,
     * placed tokens inside each cauldron, and registers all tokens/pot spaces as enlargeable zones.
@@ -513,67 +758,163 @@ public class Game extends JPanel implements MouseListener {
                g.drawString("Exploded!", exBox.x + 18, exBox.y + 54);
            }
            // Draw the player's flask on its pedestal; passing negative height flips it upside down when empty
-           Rectangle fRect = FLASK_RECTS[i];
+           /*Rectangle fRect = FLASK_RECTS[i];
            BufferedImage fImg = flaskImgs[i];
            boolean full = p.getCauldron().isFlaskFull();
            if (fImg != null) {
                if (full) {
                    g.drawImage(fImg, fRect.x, fRect.y, fRect.width, fRect.height, null);
                } else {
-                   g.drawImage(fImg, fRect.x, fRect.y + fRect.height, fRect.width, -fRect.height, null);
+                   g.drawImage(flaskEmpty, fRect.x, fRect.y + fRect.height, fRect.width, fRect.height, null);
                }
            } else {
                g.setColor(full ? pColors[i] : Color.DARK_GRAY);
                g.fillOval(fRect.x, fRect.y, fRect.width, fRect.height);
                g.setColor(Color.WHITE);
                g.drawString(full ? "FULL" : "EMPTY", fRect.x + 4, fRect.y + 38);
+           }*/
+            Rectangle fRect = mtScaleRect(FLASK_RECTS[i]);
+            Rectangle feRect = mtScaleRect(FLASK_EMPTY_RECTS[i]);
+            BufferedImage fImg = flaskImgs[i];
+            boolean full = p.getCauldron().isFlaskFull();
+            if (fImg != null) {
+                if (full) {
+                    g.drawImage(fImg, fRect.x, fRect.y, fRect.width, fRect.height, null);
+                } else if (flaskEmpty != null) {
+                    g.drawImage(flaskEmpty, feRect.x, feRect.y, feRect.width, feRect.height, null);
+                } else {
+                    g.drawImage(fImg, fRect.x, fRect.y + fRect.height, fRect.width, -fRect.height, null);
+                }
+            } else {
+                g.setColor(full ? pColors[i] : Color.DARK_GRAY);
+                g.fillOval(fRect.x, fRect.y, fRect.width, fRect.height);
+                g.setColor(Color.WHITE);
+                g.drawString(full ? "FULL" : "EMPTY", fRect.x + mtScaleX(4), fRect.y + mtScaleY(38));
+            }
+           // (UPDATED) - Register every spiral PotSpace so clicking an empty space enlarges its coin/VP info
+            ArrayList<PotSpace> spaces = board.getPotSpaces();
+            for (int s = 0; s < spaces.size(); s++) {
+                PotSpace ps = spaces.get(s);
+                int cx, cy;
+                if (i == 0) {        // Green
+                    cx = mtScaleX(greenCoordinates[s][0]);
+                    cy = mtScaleY(greenCoordinates[s][1]);
+                } else if (i == 1) { // Blue
+                    cx = mtScaleX(blueCoordinates[s][0]);
+                    cy = mtScaleY(blueCoordinates[s][1]);
+                } else if (i == 2) { // Yellow
+                    cx = mtScaleX(yellowCoordinates[s][0]);
+                    cy = mtScaleY(yellowCoordinates[s][1]);
+                } else {             // Red
+                    cx = mtScaleX(redCoordinates[s][0]);
+                    cy = mtScaleY(redCoordinates[s][1]);
+                }
+
+                int sx = cx - ps.getWidth() / 2;
+                int sy = cy - ps.getHeight() / 2;
+
+                if (potsDefaultImg == null) {
+                    ps.draw(g, sx, sy);
+                }
+                registerZone(new Rectangle(sx, sy, ps.getWidth(), ps.getHeight()), ps);
+            }
+            // Draw droplet, rat stone, and placed ingredient chips, then register each chip as enlargeable
+           int dropSpace = p.getCauldron().getDropletStart(); // check Cauldron for your exact getter name
+           BufferedImage dImg = null;
+           int dx = 0, dy = 0;
+           if (i == 0) { // Green Cauldron
+               dImg = dropletGREEN;
+               dx = mtScaleX(greenCoordinates[dropSpace][0]);
+               dy = mtScaleY(greenCoordinates[dropSpace][1]);
+           } else if (i == 1) { // Blue Cauldron
+               dImg = dropletBLUE;
+               dx = mtScaleX(blueCoordinates[dropSpace][0]);
+               dy = mtScaleY(blueCoordinates[dropSpace][1]);
+           } else if (i == 2) { // Yellow Cauldron
+               dImg = dropletYELLOW;
+               dx = mtScaleX(yellowCoordinates[dropSpace][0]);
+               dy = mtScaleY(yellowCoordinates[dropSpace][1]);
+           } else if (i == 3) { // Red Cauldron
+               dImg = dropletRED;
+               dx = mtScaleX(redCoordinates[dropSpace][0]);
+               dy = mtScaleY(redCoordinates[dropSpace][1]);
            }
-           // Register every spiral PotSpace so clicking an empty space enlarges its coin/VP info
-           for (PotSpace ps : board.getPotSpaces()) {
-               int sx = ox + ps.getX();
-               int sy = oy + ps.getY();
-               if (potsDefaultImg == null) {
-                   ps.draw(g, sx, sy);
-               }
-               registerZone(new Rectangle(sx, sy, ps.getWidth(), ps.getHeight()), ps);
+           int dw = mtScaleX(Token.SIZE);
+           int dh = mtScaleY(Token.SIZE);
+           if (dImg != null && dropSpace >= 0) {
+               g.drawImage(dImg, dx - dw / 2, dy - dh / 2, dw, dh, null);
            }
            // Draw droplet, rat stone, and placed ingredient chips, then register each chip as enlargeable
-           if (i == 1) { // Blue Cauldron
+        if (i == 0) { // Green Cauldron
             for (Token t : p.getCauldron().getPot()) {
                 int space = t.getSpace();
-
-                int x = scalePotX(blueCoordinates[space][0]);
-                int y = scalePotY(blueCoordinates[space][1]);
-                t.draw(g, x-Token.SIZE/2, y-Token.SIZE/2);
-
+                int x = mtScaleX(greenCoordinates[space][0]);
+                int y = mtScaleY(greenCoordinates[space][1]);
+                t.draw(g, x - Token.SIZE / 2, y - Token.SIZE / 2);
+                registerZone(new Rectangle(x - Token.SIZE / 2, y - Token.SIZE / 2, t.getWidth(), t.getHeight()), t);
             }
-           } else {
-            p.getCauldron().draw(g, board, ox, oy, 1.0);
-           }
-           for (Token t : p.getCauldron().getPot()) {
-               PotSpace ps = board.getSpace(t.getSpace());
-               if (ps != null) {
-                   registerZone(new Rectangle(ox + ps.getX(), oy + ps.getY(), t.getWidth(), t.getHeight()), t);
-               }
-           }
+        } else if (i == 1) { // Blue Cauldron
+            for (Token t : p.getCauldron().getPot()) {
+                int space = t.getSpace();
+                int x = mtScaleX(blueCoordinates[space][0]);
+                int y = mtScaleY(blueCoordinates[space][1]);
+                t.draw(g, x-Token.SIZE/2, y-Token.SIZE/2);
+                registerZone(new Rectangle(x - Token.SIZE/2, y - Token.SIZE/2, t.getWidth(), t.getHeight()), t);
+            }
+        } else if (i == 2) { // Yellow Cauldron
+            for (Token t : p.getCauldron().getPot()) {
+                int space = t.getSpace();
+                int x = mtScaleX(yellowCoordinates[space][0]);
+                int y = mtScaleY(yellowCoordinates[space][1]);
+                t.draw(g, x - Token.SIZE / 2, y - Token.SIZE / 2);
+                registerZone(new Rectangle(x - Token.SIZE / 2, y - Token.SIZE / 2, t.getWidth(), t.getHeight()), t);
+            }
+        } else if (i == 3) { // Red Cauldron
+            for (Token t : p.getCauldron().getPot()) {
+                int space = t.getSpace();
+                int x = mtScaleX(redCoordinates[space][0]);
+                int y = mtScaleY(redCoordinates[space][1]);
+                t.draw(g, x - Token.SIZE / 2, y - Token.SIZE / 2);
+                registerZone(new Rectangle(x - Token.SIZE / 2, y - Token.SIZE / 2, t.getWidth(), t.getHeight()), t);
+            }
        }
+    }
    }
    /**
     * Draws the active Fortune Teller card and the current Day counter (1 to 9).
     */
    private void drawFortune(Graphics g) {
        Card c = round.getFortune();
-       if (c != null) {
-           int cx = 735;
-           int cy = 150;
-           c.draw(g, cx, cy);
-           registerZone(new Rectangle(cx, cy, c.getWidth(), c.getHeight()), c);
-       }
-       g.setColor(new Color(30, 25, 20, 220));
-       g.fillRoundRect(575, 88, 130, 30, 8, 8);
-       g.setColor(Color.WHITE);
-       g.setFont(new Font("Serif", Font.BOLD, 15));
-       g.drawString("Day " + board.getDay() + " / " + Board.MAX_DAYS, 598, 108);
+        if (c != null) {
+            double scaleX = getWidth() / 1280.0;
+            double scaleY = getHeight() / 720.0;
+
+            int cx = (int) Math.round(735 * scaleX);
+            int cy = (int) Math.round(150 * scaleY);
+            int cw = (int) Math.round(c.getWidth() * scaleX);
+            int ch = (int) Math.round(c.getHeight() * scaleY);
+
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.translate(cx, cy);
+            g2.scale(scaleX, scaleY);
+            c.draw(g2, 0, 0);
+            g2.dispose();
+
+            registerZone(new Rectangle(cx, cy, cw, ch), c);
+        }
+
+        int dayX = (int) Math.round((575 / 1280.0) * getWidth());
+        int dayY = (int) Math.round((88 / 720.0) * getHeight());
+        int dayW = (int) Math.round((130 / 1280.0) * getWidth());
+        int dayH = (int) Math.round((30 / 720.0) * getHeight());
+
+        g.setColor(new Color(30, 25, 20, 220));
+        g.fillRoundRect(dayX, dayY, dayW, dayH, 8, 8);
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Serif", Font.BOLD, 15));
+        g.drawString("Day " + board.getDay() + " / " + Board.MAX_DAYS,
+                    dayX + (int) Math.round((23 / 1280.0) * getWidth()),
+                    dayY + (int) Math.round((20 / 720.0) * getHeight()));
    }
    /**
     * Draws the Bonus Die phase screen (DiceRoll.png) after everyone finishes brewing.
@@ -777,6 +1118,21 @@ public class Game extends JPanel implements MouseListener {
    {
        return (int)((y / 16.5) * getHeight());
    }
+   private int mtScaleX(double x)
+   {
+       return (int) Math.round((x / 1281) * getWidth());
+   }
+   private int mtScaleY(double y)
+   {
+       return (int) Math.round((y / 730) * getHeight());
+   }
+    private Rectangle mtScaleRect(Rectangle r) {
+        int x = (int) Math.round((r.x / 1281.0) * getWidth());
+        int y = (int) Math.round((r.y / 730.0) * getHeight());
+        int w = (int) Math.round((r.width / 1281.0) * getWidth());
+        int h = (int) Math.round((r.height / 730.0) * getHeight());
+        return new Rectangle(x, y, w, h);
+    }
    private int scalePotX(int x) {
     return (int) Math.round(x*(getWidth()/1588.0));
    }
@@ -786,8 +1142,8 @@ public class Game extends JPanel implements MouseListener {
    /**
     * Master click handler: dismisses enlarged items first, then routes clicks based on the active screen state.
     */
-   private boolean calibration = true; // on and off button for checking mouse click coordinations for placement
-   private int spaceindex = 0; // index for each pot space
+   private boolean calibration = false; // on and off button for checking mouse click coordinations for placement
+   private int spaceindex = -1; // index for each pot space
    @Override
    public void mouseClicked(MouseEvent e) {
        int mx = e.getX();
@@ -797,9 +1153,9 @@ public class Game extends JPanel implements MouseListener {
        int width = getWidth();
        int height = getHeight();
        if (calibration && state == STATE_DRAW) {
-              System.out.println("Width: " + getWidth() + ", Height: " + getHeight());
+              //System.out.println("Width: " + getWidth() + ", Height: " + getHeight());
               System.out.println(
-                "{" + x + ", " + y + "}," + " Space: " + spaceindex
+                "{" + x + ", " + y + "}," + " //Space: " + spaceindex
               );
               spaceindex++;
               return;
@@ -901,15 +1257,21 @@ public class Game extends JPanel implements MouseListener {
                }
                return;
            }
-           // Check the active player's Stir!, Stop!, and Flask hitboxes; otherwise check enlargeable zones
-           if (STIR_RECTS[currentIdx].contains(mx, my)) {
+           // UPDATED - Check the active player's Stir!, Stop!, and Flask hitboxes; otherwise check enlargeable zones
+            if (mtScaleRect(STIR_RECTS[currentIdx]).contains(mx, my)) {
                round.drawChip(current);
                updateState();
-           } else if (STOP_RECTS[currentIdx].contains(mx, my)) {
+           } else if (mtScaleRect(STOP_RECTS[currentIdx]).contains(mx, my)) {
                round.stop(current);
                updateState();
-           } else if (FLASK_RECTS[currentIdx].contains(mx, my)) {
-               round.useFlask(current);
+           } else if (mtScaleRect(FLASK_RECTS[currentIdx]).contains(mx, my)) {
+               if (current.getCauldron().isFlaskFull()) {
+                   round.useFlask(current);
+               } else {
+                   System.out.println(current.getName() + "'s flask is empty!");
+               }
+           } else if (booksAreaRect != null && booksAreaRect.contains(mx, my)) {
+               booksToggled = !booksToggled;
            } else {
                for (Map.Entry<Rectangle, Enlargeable> entry : zones.entrySet()) {
                    if (entry.getKey().contains(mx, my)) {
@@ -922,7 +1284,7 @@ public class Game extends JPanel implements MouseListener {
            }
            repaint();
            return;
-       }
+        }
        // 4. Bonus Die Roll clicks
        if (state == STATE_DICE_ROLL) {
            ArrayList<Player> players = board.getPlayers();
@@ -1054,4 +1416,5 @@ public class Game extends JPanel implements MouseListener {
    @Override public void mouseEntered(MouseEvent e) {}
    @Override public void mouseExited(MouseEvent e) {}
 }
+
 
